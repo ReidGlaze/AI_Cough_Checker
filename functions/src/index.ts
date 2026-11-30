@@ -32,12 +32,177 @@ const genAI_Regional = new GoogleGenAI({
 
 const systemInstruction = 'You are a medical cough detector. Your PRIMARY job is to distinguish between ACTUAL COUGHS and other sounds. A cough is an explosive expulsion from lungs with a distinct sound. Speech, talking, singing, humming, breathing, or other vocalizations are NOT coughs. If unsure, report "no cough detected". NEVER analyze speech as a cough.';
 
+// Languages the apps are translated into. English is the default: a request without `language`
+// (every app version before localization) or with an unsupported one gets exactly the English
+// output it always got.
+const LANGUAGES = {
+  es: 'Latin American Spanish',
+  pt: 'Brazilian Portuguese',
+  vi: 'Vietnamese',
+  ru: 'Russian',
+} as const;
+type Language = keyof typeof LANGUAGES;
+
+function normalizeLanguage(value: unknown): Language | undefined {
+  if (typeof value !== 'string') return undefined;
+  const code = value.trim().toLowerCase().split(/[-_]/)[0];
+  return code in LANGUAGES ? (code as Language) : undefined;
+}
+
+// Fixed text this function writes itself (not the model). `en` is the original wording.
+interface ServerStrings {
+  tooShort: string; recordLonger: string; tooBrief: string; minimumLength: string;
+  noCough: string; recordClear: string; noPattern: string; noCoughInRecording: string;
+  seconds: (n: string) => string; durationLabel: (n: string) => string;
+  causes: Record<'postViral' | 'allergies' | 'gerd' | 'cold' | 'bronchitis' | 'sinusitis' | 'various' | 'environment', [string, string]>;
+  unableCharacteristics: string; management: [string, string, string];
+  unablePattern: string; singleRecording: string; incomplete: string; tryAgain: string;
+}
+
+const STRINGS: Record<'en' | Language, ServerStrings> = {
+  en: {
+    tooShort: 'Recording too short', recordLonger: 'Please record a longer cough sound',
+    tooBrief: 'Recording too brief to analyze', minimumLength: 'Minimum 0.5 seconds needed for analysis',
+    noCough: 'No cough detected', recordClear: 'Please record a clear cough sound for analysis',
+    noPattern: 'No cough pattern detected', noCoughInRecording: 'No cough detected in this recording',
+    seconds: (n) => `${n} seconds`, durationLabel: (n) => `Duration: ${n} seconds`,
+    causes: {
+      postViral: ['Post-viral Cough', 'Common after respiratory infections'],
+      allergies: ['Allergies', 'Environmental triggers may be present'],
+      gerd: ['GERD', 'Acid reflux can cause chronic dry cough'],
+      cold: ['Common Cold', 'Most frequent cause of acute cough'],
+      bronchitis: ['Bronchitis', 'Inflammation of bronchial tubes'],
+      sinusitis: ['Sinusitis', 'Post-nasal drip causing cough'],
+      various: ['Various Conditions', 'Unable to determine specific cause from recording'],
+      environment: ['Environmental Factors', 'Consider air quality and allergens'],
+    },
+    unableCharacteristics: 'Unable to determine specific characteristics',
+    management: [
+      'Recording quality may affect analysis accuracy',
+      'Quiet environments are generally preferred for audio clarity',
+      'Healthcare consultation is commonly advised for persistent symptoms',
+    ],
+    unablePattern: 'Unable to analyze pattern clearly', singleRecording: 'Single recording',
+    incomplete: 'Analysis was incomplete', tryAgain: 'Try recording again for better results',
+  },
+  es: {
+    tooShort: 'Grabación demasiado corta', recordLonger: 'Graba un sonido de tos más largo',
+    tooBrief: 'Grabación demasiado breve para analizarla', minimumLength: 'Se necesitan al menos 0.5 segundos para el análisis',
+    noCough: 'No se detectó tos', recordClear: 'Graba un sonido de tos claro para analizarlo',
+    noPattern: 'No se detectó un patrón de tos', noCoughInRecording: 'No se detectó tos en esta grabación',
+    seconds: (n) => `${n} segundos`, durationLabel: (n) => `Duración: ${n} segundos`,
+    causes: {
+      postViral: ['Tos posviral', 'Común después de infecciones respiratorias'],
+      allergies: ['Alergias', 'Puede haber desencadenantes ambientales'],
+      gerd: ['Reflujo gastroesofágico (ERGE)', 'El reflujo ácido puede causar tos seca crónica'],
+      cold: ['Resfriado común', 'La causa más frecuente de tos aguda'],
+      bronchitis: ['Bronquitis', 'Inflamación de los bronquios'],
+      sinusitis: ['Sinusitis', 'Goteo posnasal que provoca tos'],
+      various: ['Diversas causas', 'No se pudo determinar una causa específica a partir de la grabación'],
+      environment: ['Factores ambientales', 'Considera la calidad del aire y los alérgenos'],
+    },
+    unableCharacteristics: 'No se pudieron determinar características específicas',
+    management: [
+      'La calidad de la grabación puede afectar la precisión del análisis',
+      'En general se prefieren ambientes silenciosos para que el audio sea claro',
+      'Suele recomendarse consultar a un profesional de la salud si los síntomas persisten',
+    ],
+    unablePattern: 'No se pudo analizar el patrón con claridad', singleRecording: 'Una sola grabación',
+    incomplete: 'El análisis quedó incompleto', tryAgain: 'Vuelve a grabar para obtener mejores resultados',
+  },
+  pt: {
+    tooShort: 'Gravação curta demais', recordLonger: 'Grave um som de tosse mais longo',
+    tooBrief: 'Gravação curta demais para analisar', minimumLength: 'É necessário pelo menos 0,5 segundo para a análise',
+    noCough: 'Nenhuma tosse detectada', recordClear: 'Grave um som de tosse nítido para análise',
+    noPattern: 'Nenhum padrão de tosse detectado', noCoughInRecording: 'Nenhuma tosse detectada nesta gravação',
+    seconds: (n) => `${n} segundos`, durationLabel: (n) => `Duração: ${n} segundos`,
+    causes: {
+      postViral: ['Tosse pós-viral', 'Comum após infecções respiratórias'],
+      allergies: ['Alergias', 'Pode haver gatilhos ambientais'],
+      gerd: ['Refluxo gastroesofágico (DRGE)', 'O refluxo ácido pode causar tosse seca crônica'],
+      cold: ['Resfriado comum', 'A causa mais frequente de tosse aguda'],
+      bronchitis: ['Bronquite', 'Inflamação dos brônquios'],
+      sinusitis: ['Sinusite', 'Gotejamento pós-nasal que causa tosse'],
+      various: ['Causas diversas', 'Não foi possível determinar uma causa específica a partir da gravação'],
+      environment: ['Fatores ambientais', 'Considere a qualidade do ar e os alérgenos'],
+    },
+    unableCharacteristics: 'Não foi possível determinar características específicas',
+    management: [
+      'A qualidade da gravação pode afetar a precisão da análise',
+      'Em geral, ambientes silenciosos são preferíveis para um áudio nítido',
+      'Costuma-se recomendar consultar um profissional de saúde se os sintomas persistirem',
+    ],
+    unablePattern: 'Não foi possível analisar o padrão com clareza', singleRecording: 'Gravação única',
+    incomplete: 'A análise ficou incompleta', tryAgain: 'Grave novamente para obter melhores resultados',
+  },
+  vi: {
+    tooShort: 'Bản ghi quá ngắn', recordLonger: 'Vui lòng ghi âm tiếng ho dài hơn',
+    tooBrief: 'Bản ghi quá ngắn để phân tích', minimumLength: 'Cần tối thiểu 0,5 giây để phân tích',
+    noCough: 'Không phát hiện tiếng ho', recordClear: 'Vui lòng ghi âm tiếng ho rõ ràng để phân tích',
+    noPattern: 'Không phát hiện kiểu tiếng ho', noCoughInRecording: 'Không phát hiện tiếng ho trong bản ghi này',
+    seconds: (n) => `${n} giây`, durationLabel: (n) => `Thời lượng: ${n} giây`,
+    causes: {
+      postViral: ['Ho sau nhiễm virus', 'Thường gặp sau nhiễm trùng đường hô hấp'],
+      allergies: ['Dị ứng', 'Có thể có các tác nhân từ môi trường'],
+      gerd: ['Trào ngược dạ dày thực quản (GERD)', 'Trào ngược axit có thể gây ho khan kéo dài'],
+      cold: ['Cảm lạnh thông thường', 'Nguyên nhân thường gặp nhất của ho cấp tính'],
+      bronchitis: ['Viêm phế quản', 'Tình trạng viêm ở các ống phế quản'],
+      sinusitis: ['Viêm xoang', 'Dịch mũi chảy xuống họng gây ho'],
+      various: ['Nhiều nguyên nhân khác nhau', 'Không thể xác định nguyên nhân cụ thể từ bản ghi'],
+      environment: ['Yếu tố môi trường', 'Hãy lưu ý chất lượng không khí và các chất gây dị ứng'],
+    },
+    unableCharacteristics: 'Không thể xác định đặc điểm cụ thể',
+    management: [
+      'Chất lượng bản ghi có thể ảnh hưởng đến độ chính xác của phân tích',
+      'Nơi yên tĩnh thường cho âm thanh rõ hơn',
+      'Thông thường nên hỏi ý kiến chuyên gia y tế nếu triệu chứng kéo dài',
+    ],
+    unablePattern: 'Không thể phân tích rõ kiểu tiếng ho', singleRecording: 'Một bản ghi',
+    incomplete: 'Phân tích chưa hoàn tất', tryAgain: 'Hãy ghi âm lại để có kết quả tốt hơn',
+  },
+  ru: {
+    tooShort: 'Запись слишком короткая', recordLonger: 'Запишите более длинный звук кашля',
+    tooBrief: 'Запись слишком короткая для анализа', minimumLength: 'Для анализа нужно не менее 0,5 секунды',
+    noCough: 'Кашель не обнаружен', recordClear: 'Запишите чёткий звук кашля для анализа',
+    noPattern: 'Характерный звук кашля не обнаружен', noCoughInRecording: 'В этой записи кашель не обнаружен',
+    seconds: (n) => `${n} с`, durationLabel: (n) => `Длительность: ${n} с`,
+    causes: {
+      postViral: ['Поствирусный кашель', 'Часто бывает после респираторных инфекций'],
+      allergies: ['Аллергия', 'Возможны раздражители в окружающей среде'],
+      gerd: ['Гастроэзофагеальный рефлюкс (ГЭРБ)', 'Кислотный рефлюкс может вызывать хронический сухой кашель'],
+      cold: ['Простуда', 'Самая частая причина острого кашля'],
+      bronchitis: ['Бронхит', 'Воспаление бронхов'],
+      sinusitis: ['Синусит', 'Кашель из-за стекания слизи по задней стенке глотки'],
+      various: ['Различные причины', 'По записи не удалось определить конкретную причину'],
+      environment: ['Факторы окружающей среды', 'Обратите внимание на качество воздуха и аллергены'],
+    },
+    unableCharacteristics: 'Не удалось определить конкретные характеристики',
+    management: [
+      'Качество записи может влиять на точность анализа',
+      'Для чёткой записи обычно лучше подходит тихое помещение',
+      'При сохраняющихся симптомах обычно рекомендуют обратиться к врачу',
+    ],
+    unablePattern: 'Не удалось чётко проанализировать характер кашля', singleRecording: 'Одна запись',
+    incomplete: 'Анализ не завершён', tryAgain: 'Попробуйте записать ещё раз, чтобы получить более точный результат',
+  },
+};
+
+// Added to the prompt only for a non-English request. Enum values stay English because the apps
+// compare them and translate them on the phone.
+function languageInstruction(language: Language | undefined): string {
+  if (!language) return '';
+  return `
+
+LANGUAGE: Write every free-text value in ${LANGUAGES[language]}: "message", "characteristics", "condition", "description", "managementApproaches", "soundPattern", "frequency", "duration" and "additionalNotes". Use plain everyday words a patient understands, and keep the same cautious, non-diagnostic tone. Keep all JSON keys in English, and keep these values in English exactly as listed: "coughType" (dry, wet, productive, barking, whooping, unknown), "severity" (mild, moderate, severe), "likelihood" (low, medium, high) and "urgency" (routine, soon, urgent).`;
+}
+
 // Define types
 interface CoughAnalysisRequest {
   userId: string;
   audioData: string; // Base64 encoded audio
   audioFormat: string; // e.g., 'm4a', 'wav'
   duration: number; // Duration in seconds
+  language?: string; // Optional: "es", "pt", "vi" or "ru". Absent or anything else means English.
   metadata?: {
     symptoms?: string[];
     recentIllness?: boolean;
@@ -129,7 +294,8 @@ export const analyzeCough = onCall<CoughAnalysisRequest>(
       */
 
       // Analyze cough using Vertex AI
-      const analysis = await analyzeCoughWithAI(audioBuffer, audioFormat, duration, metadata);
+      const language = normalizeLanguage(request.data.language);
+      const analysis = await analyzeCoughWithAI(audioBuffer, audioFormat, duration, metadata, language);
 
       // Create analysis document
       const analysisId = db.collection('analyses').doc().id;
@@ -172,8 +338,10 @@ async function analyzeCoughWithAI(
   audioBuffer: Buffer,
   audioFormat: string,
   duration: number,
-  _metadata?: any
+  _metadata?: any,
+  language?: Language
 ): Promise<{ results: any; insights: any }> {
+  const S = STRINGS[language ?? 'en'];
   try {
     logger.info(`Starting AI analysis with Vertex AI (${USE_GEMINI_3 ? GEMINI_3_MODEL : GEMINI_2_MODEL})`);
     
@@ -184,17 +352,17 @@ async function analyzeCoughWithAI(
         results: {
           coughType: 'none',
           severity: 'none',
-          characteristics: ['Recording too short'],
+          characteristics: [S.tooShort],
           potentialCauses: [],
-          managementApproaches: ['Please record a longer cough sound'],
+          managementApproaches: [S.recordLonger],
           urgency: 'none',
           confidence: 1.0
         },
         insights: {
-          soundPattern: 'Recording too brief to analyze',
+          soundPattern: S.tooBrief,
           frequency: 'N/A',
-          duration: `${duration.toFixed(1)} seconds`,
-          additionalNotes: ['Minimum 0.5 seconds needed for analysis']
+          duration: S.seconds(duration.toFixed(1)),
+          additionalNotes: [S.minimumLength]
         }
       };
     }
@@ -235,7 +403,7 @@ If cough detected, return (default to routine urgency unless severe):
 Urgency guide:
 - routine: Most coughs (can wait for regular appointment)
 - soon: Persistent cough with concerning features
-- urgent: ONLY if severe distress, difficulty breathing, or choking`;
+- urgent: ONLY if severe distress, difficulty breathing, or choking${languageInstruction(language)}`;
 
     // Build request contents for new SDK
     const contents = [
@@ -323,17 +491,17 @@ Urgency guide:
             results: {
               coughType: 'none',
               severity: 'none',
-              characteristics: ['No cough detected'],
+              characteristics: [S.noCough],
               potentialCauses: [],
-              managementApproaches: ['Please record a clear cough sound for analysis'],
+              managementApproaches: [S.recordClear],
               urgency: 'none',
               confidence: 1.0
             },
             insights: {
-              soundPattern: 'No cough pattern detected',
+              soundPattern: S.noPattern,
               frequency: 'N/A',
-              duration: `${duration.toFixed(1)} seconds`,
-              additionalNotes: [analysisData.message || 'No cough detected in this recording']
+              duration: S.seconds(duration.toFixed(1)),
+              additionalNotes: [analysisData.message || S.noCoughInRecording]
             }
           };
         }
@@ -345,7 +513,7 @@ Urgency guide:
     }
 
     // Fallback to structured response if parsing fails
-    return generateStructuredAnalysis(duration, text);
+    return generateStructuredAnalysis(duration, text, language);
   } catch (error) {
     logger.error('Vertex AI analysis failed:', error);
     throw new HttpsError('internal', 'AI analysis failed. Please try again.');
@@ -353,23 +521,25 @@ Urgency guide:
 }
 
 // Generate structured analysis from AI text response
-function generateStructuredAnalysis(duration: number, aiResponse: string): { results: any; insights: any } {
+function generateStructuredAnalysis(duration: number, aiResponse: string, language?: Language): { results: any; insights: any } {
+  const S = STRINGS[language ?? 'en'];
+  const cause = (key: keyof ServerStrings['causes'], likelihood: string) => ({ condition: S.causes[key][0], likelihood, description: S.causes[key][1] });
   // Extract key information from AI response using simple pattern matching
   const coughType = aiResponse.match(/(?:dry|wet|productive|barking|whooping)/i)?.[0]?.toLowerCase() || 'unknown';
   const severity = aiResponse.match(/(?:mild|moderate|severe)/i)?.[0]?.toLowerCase() || 'unknown';
   
   // Return basic potential causes based on cough type
   const potentialCauses = coughType === 'dry' ? [
-    { condition: 'Post-viral Cough', likelihood: 'medium', description: 'Common after respiratory infections' },
-    { condition: 'Allergies', likelihood: 'medium', description: 'Environmental triggers may be present' },
-    { condition: 'GERD', likelihood: 'low', description: 'Acid reflux can cause chronic dry cough' }
+    cause('postViral', 'medium'),
+    cause('allergies', 'medium'),
+    cause('gerd', 'low')
   ] : coughType === 'wet' || coughType === 'productive' ? [
-    { condition: 'Common Cold', likelihood: 'high', description: 'Most frequent cause of acute cough' },
-    { condition: 'Bronchitis', likelihood: 'medium', description: 'Inflammation of bronchial tubes' },
-    { condition: 'Sinusitis', likelihood: 'low', description: 'Post-nasal drip causing cough' }
+    cause('cold', 'high'),
+    cause('bronchitis', 'medium'),
+    cause('sinusitis', 'low')
   ] : [
-    { condition: 'Various Conditions', likelihood: 'medium', description: 'Unable to determine specific cause from recording' },
-    { condition: 'Environmental Factors', likelihood: 'medium', description: 'Consider air quality and allergens' }
+    cause('various', 'medium'),
+    cause('environment', 'medium')
   ];
 
   return {
@@ -377,25 +547,21 @@ function generateStructuredAnalysis(duration: number, aiResponse: string): { res
       coughType: coughType as any,
       severity: severity as any,
       characteristics: [
-        'Unable to determine specific characteristics',
-        `Duration: ${duration.toFixed(1)} seconds`
+        S.unableCharacteristics,
+        S.durationLabel(duration.toFixed(1))
       ],
       potentialCauses,
-      managementApproaches: [
-        'Recording quality may affect analysis accuracy',
-        'Quiet environments are generally preferred for audio clarity',
-        'Healthcare consultation is commonly advised for persistent symptoms'
-      ],
+      managementApproaches: [...S.management],
       urgency: 'routine',
       confidence: 0.3
     },
     insights: {
-      soundPattern: 'Unable to analyze pattern clearly',
-      frequency: 'Single recording',
-      duration: `${duration.toFixed(1)} seconds`,
+      soundPattern: S.unablePattern,
+      frequency: S.singleRecording,
+      duration: S.seconds(duration.toFixed(1)),
       additionalNotes: [
-        'Analysis was incomplete',
-        'Try recording again for better results'
+        S.incomplete,
+        S.tryAgain
       ]
     }
   };
