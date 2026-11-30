@@ -9,6 +9,7 @@ import android.util.Log
 import androidx.core.content.ContextCompat
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.functions.FirebaseFunctions
+import com.twintipsolutions.cough.R
 import com.twintipsolutions.cough.domain.model.CoughAnalysisResult
 import com.twintipsolutions.cough.domain.model.PotentialCause
 import com.twintipsolutions.cough.ui.components.AppReviewManager
@@ -60,7 +61,7 @@ class AudioRecorder(private val context: Context) {
 
     suspend fun startRecording() {
         if (!hasRecordingPermission()) {
-            _errorMessage.value = "Microphone permission is required to analyze your cough"
+            _errorMessage.value = context.getString(R.string.error_mic_permission)
             return
         }
 
@@ -77,7 +78,7 @@ class AudioRecorder(private val context: Context) {
                 Log.d(TAG, "Recording started")
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to start recording", e)
-                _errorMessage.value = "Failed to start recording: ${e.message}"
+                _errorMessage.value = context.getString(R.string.error_start_recording, e.message)
             }
         }
     }
@@ -147,7 +148,7 @@ class AudioRecorder(private val context: Context) {
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to stop recording", e)
-                _errorMessage.value = "Failed to stop recording: ${e.message}"
+                _errorMessage.value = context.getString(R.string.error_stop_recording, e.message)
             }
         }
     }
@@ -164,7 +165,7 @@ class AudioRecorder(private val context: Context) {
             val durationSeconds = (_recordingTime.value / 1000.0).let {
                 Math.round(it * 10.0) / 10.0
             }
-            val data = hashMapOf(
+            val data = hashMapOf<String, Any>(
                 "userId" to userId,
                 "audioData" to base64Audio,
                 "audioFormat" to "m4a",
@@ -175,6 +176,13 @@ class AudioRecorder(private val context: Context) {
                     "appVersion" to getAppVersion()
                 )
             )
+
+            // Ask for AI text in the language the UI is showing. English sends
+            // no "language" field, so the request is the same as before.
+            val language = context.getString(R.string.ai_language_code)
+            if (language.isNotEmpty()) {
+                data["language"] = language
+            }
 
             val result = functions
                 .getHttpsCallable("analyzeCough")
@@ -192,19 +200,19 @@ class AudioRecorder(private val context: Context) {
                             AppReviewManager.incrementAnalysisCount(context)
                         } catch (e: Exception) {
                             Log.e(TAG, "Failed to parse analysis result", e)
-                            _errorMessage.value = "Failed to parse analysis: ${e.message}"
+                            _errorMessage.value = context.getString(R.string.error_parse_analysis, e.message)
                         }
                     }
                     _isAnalyzing.value = false
                 }
                 .addOnFailureListener { e ->
                     Log.e(TAG, "Analysis failed", e)
-                    _errorMessage.value = "Analysis failed: ${e.message}"
+                    _errorMessage.value = context.getString(R.string.error_analysis_failed, e.message)
                     _isAnalyzing.value = false
                 }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to analyze audio", e)
-            _errorMessage.value = "Failed to analyze: ${e.message}"
+            _errorMessage.value = context.getString(R.string.error_analyze, e.message)
             _isAnalyzing.value = false
         }
     }
@@ -220,9 +228,9 @@ class AudioRecorder(private val context: Context) {
     @Suppress("UNCHECKED_CAST")
     private fun parseAnalysisResult(map: Map<String, Any>): CoughAnalysisResult {
         val results = map["results"] as? Map<String, Any>
-            ?: throw Exception("Invalid response format: missing results")
+            ?: throw Exception(context.getString(R.string.error_missing_results))
         val insights = map["insights"] as? Map<String, Any>
-            ?: throw Exception("Invalid response format: missing insights")
+            ?: throw Exception(context.getString(R.string.error_missing_insights))
 
         val analysisId = (map["analysisId"] as? String) ?: ""
         val timestamp = (map["timestamp"] as? Double) ?: (System.currentTimeMillis() / 1000.0)

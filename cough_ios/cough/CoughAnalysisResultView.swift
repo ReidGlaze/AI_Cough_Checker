@@ -39,8 +39,9 @@ struct CoughAnalysisResultView: View {
                             .font(.system(size: 60))
                             .foregroundColor(result.coughType == "none" ? .orange : .green)
                         
-                        Text(result.coughType == "none" ? "No Cough Detected" : "Analysis Complete")
+                        Text(result.coughType == "none" ? String(localized: "No Cough Detected") : String(localized: "Analysis Complete"))
                             .font(.system(size: 32, weight: .bold, design: .rounded))
+                            .l10nTitle()
                             .foregroundColor(.white)
                         
                         Text(result.date, style: .date)
@@ -56,15 +57,15 @@ struct CoughAnalysisResultView: View {
                             // Cough Type and Severity
                             HStack(spacing: 20) {
                                 ResultCard(
-                                    title: "Type",
-                                    value: result.coughType.capitalized,
+                                    title: String(localized: "Type"),
+                                    value: CoughDisplay.coughType(result.coughType),
                                     icon: "waveform.path",
                                     color: .blue
                                 )
                                 
                                 ResultCard(
-                                    title: "Severity",
-                                    value: result.severity.capitalized,
+                                    title: String(localized: "Severity"),
+                                    value: CoughDisplay.severity(result.severity),
                                     icon: "gauge.with.needle.fill",
                                     color: result.severityColor
                                 )
@@ -85,9 +86,10 @@ struct CoughAnalysisResultView: View {
                                                 .font(.caption)
                                                 .foregroundColor(.white.opacity(0.7))
                                             
-                                            Text(result.urgency.capitalized)
+                                            Text(CoughDisplay.urgency(result.urgency))
                                                 .font(.headline)
                                                 .foregroundColor(.white)
+                                                .l10nFit()
                                         }
                                         
                                         Spacer()
@@ -160,7 +162,7 @@ struct CoughAnalysisResultView: View {
                                                     .fontWeight(.semibold)
                                                     .foregroundColor(.white)
                                                 
-                                                Text("(\(cause.likelihood))")
+                                                Text(verbatim: "(\(CoughDisplay.likelihood(cause.likelihood)))")
                                                     .font(.caption)
                                                     .foregroundColor(cause.likelihoodColor)
                                             }
@@ -216,9 +218,9 @@ struct CoughAnalysisResultView: View {
                                     .padding(.top, 10)
                                 
                                 VStack(alignment: .leading, spacing: 10) {
-                                    SoundAnalysisRow(label: "Pattern", value: result.soundPattern)
-                                    SoundAnalysisRow(label: "Frequency", value: result.frequency)
-                                    SoundAnalysisRow(label: "Duration", value: result.duration)
+                                    SoundAnalysisRow(label: String(localized: "Pattern"), value: result.soundPattern)
+                                    SoundAnalysisRow(label: String(localized: "Frequency"), value: result.frequency)
+                                    SoundAnalysisRow(label: String(localized: "Duration"), value: result.duration)
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -450,6 +452,7 @@ struct ResultCard: View {
                     Text(value)
                         .font(.headline)
                         .foregroundColor(.white)
+                        .l10nFit()
                 }
                 .padding()
             )
@@ -488,7 +491,7 @@ struct PotentialCauseCard: View {
                         .fill(cause.likelihoodColor.opacity(0.2))
                         .frame(width: 40, height: 40)
                         .overlay(
-                            Text(String(cause.likelihood.prefix(1)).uppercased())
+                            Text(String(CoughDisplay.likelihood(cause.likelihood).prefix(1)).uppercased())
                                 .font(.headline)
                                 .foregroundColor(cause.likelihoodColor)
                         )
@@ -507,7 +510,7 @@ struct PotentialCauseCard: View {
                             .lineLimit(3)
                             .fixedSize(horizontal: false, vertical: true)
                         
-                        Text("Likelihood: \(cause.likelihood.capitalized)")
+                        Text("Likelihood: \(CoughDisplay.likelihoodCapitalized(cause.likelihood))")
                             .font(.caption2)
                             .foregroundColor(cause.likelihoodColor)
                             .padding(.top, 2)

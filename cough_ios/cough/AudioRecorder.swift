@@ -38,7 +38,7 @@ class AudioRecorder: NSObject, ObservableObject {
             try audioSession?.setActive(true)
         } catch {
             print("Failed to set up audio session: \(error)")
-            errorMessage = "Failed to set up audio recording"
+            errorMessage = String(localized: "Failed to set up audio recording")
         }
     }
     
@@ -48,7 +48,7 @@ class AudioRecorder: NSObject, ObservableObject {
             AVAudioApplication.requestRecordPermission { allowed in
                 DispatchQueue.main.async {
                     if !allowed {
-                        self.errorMessage = "Microphone access is required to analyze your cough"
+                        self.errorMessage = String(localized: "Microphone access is required to analyze your cough")
                     }
                     completion(allowed)
                 }
@@ -57,7 +57,7 @@ class AudioRecorder: NSObject, ObservableObject {
             audioSession?.requestRecordPermission { allowed in
                 DispatchQueue.main.async {
                     if !allowed {
-                        self.errorMessage = "Microphone access is required to analyze your cough"
+                        self.errorMessage = String(localized: "Microphone access is required to analyze your cough")
                     }
                     completion(allowed)
                 }
@@ -117,7 +117,7 @@ class AudioRecorder: NSObject, ObservableObject {
             }
         } catch {
             print("Failed to start recording: \(error)")
-            errorMessage = "Failed to start recording"
+            errorMessage = String(localized: "Failed to start recording")
         }
     }
     
@@ -162,12 +162,12 @@ class AudioRecorder: NSObject, ObservableObject {
             
             // Get current user
             guard let userId = Auth.auth().currentUser?.uid else {
-                throw NSError(domain: "AudioRecorder", code: 401, userInfo: [NSLocalizedDescriptionKey: "User not authenticated"])
+                throw NSError(domain: "AudioRecorder", code: 401, userInfo: [NSLocalizedDescriptionKey: String(localized: "User not authenticated")])
             }
             print("👤 User ID: \(userId)")
             
             // Prepare request data
-            let requestData: [String: Any] = [
+            var requestData: [String: Any] = [
                 "userId": userId,
                 "audioData": base64Audio,
                 "audioFormat": "m4a",
@@ -178,6 +178,12 @@ class AudioRecorder: NSObject, ObservableObject {
                     "appVersion": Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
                 ]
             ]
+            
+            // Ask for the AI's text in the language the app is showing.
+            // English sends nothing extra, so its request is unchanged.
+            if let language = AppLanguage.aiLanguageCode {
+                requestData["language"] = language
+            }
             
             print("☁️ Calling Cloud Function: analyzeCough")
             print("📤 Request data size: \(requestData.description.count) characters")
@@ -210,7 +216,7 @@ class AudioRecorder: NSObject, ObservableObject {
             print("❌ Error details: \(error.localizedDescription)")
             
             await MainActor.run {
-                self.errorMessage = "Analysis failed: \(error.localizedDescription)"
+                self.errorMessage = String(localized: "Analysis failed: \(error.localizedDescription)")
                 self.isAnalyzing = false
             }
         }
@@ -219,7 +225,7 @@ class AudioRecorder: NSObject, ObservableObject {
     private func parseAnalysisResult(from data: [String: Any]) throws -> CoughAnalysisResult {
         guard let results = data["results"] as? [String: Any],
               let insights = data["insights"] as? [String: Any] else {
-            throw NSError(domain: "AudioRecorder", code: 500, userInfo: [NSLocalizedDescriptionKey: "Invalid response format"])
+            throw NSError(domain: "AudioRecorder", code: 500, userInfo: [NSLocalizedDescriptionKey: String(localized: "Invalid response format")])
         }
         
         return CoughAnalysisResult(
@@ -254,7 +260,7 @@ class AudioRecorder: NSObject, ObservableObject {
 extension AudioRecorder: AVAudioRecorderDelegate {
     func audioRecorderDidFinishRecording(_ recorder: AVAudioRecorder, successfully flag: Bool) {
         if !flag {
-            errorMessage = "Recording failed"
+            errorMessage = String(localized: "Recording failed")
         }
     }
 }

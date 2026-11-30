@@ -56,6 +56,9 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.util.Log
+import androidx.compose.ui.res.stringResource
+import com.twintipsolutions.cough.R
+import com.twintipsolutions.cough.ui.wrappingHeadingLineHeight
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
@@ -276,7 +279,7 @@ fun ModernWelcomeView(
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = "Cough Checker",
+                    text = stringResource(R.string.brand_title),
                     fontSize = 36.sp, // Reduced from 48sp to prevent overlap
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
@@ -287,7 +290,7 @@ fun ModernWelcomeView(
                 Spacer(modifier = Modifier.height(20.dp))
                 
                 Text(
-                    text = "AI-Powered Health Insights",
+                    text = stringResource(R.string.onboarding_tagline),
                     fontSize = 20.sp,
                     color = CoughColors.WhiteOpacity80,
                     textAlign = TextAlign.Center
@@ -307,7 +310,7 @@ fun ModernWelcomeView(
                 modifier = Modifier.padding(bottom = 100.dp)
             ) {
                 Text(
-                    text = "Swipe to continue",
+                    text = stringResource(R.string.onboarding_swipe),
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Medium,
                     color = CoughColors.WhiteOpacity70
@@ -349,10 +352,10 @@ fun ModernAboutView() {
     }
     
     val features = listOf(
-        Triple(Icons.Default.Mic, "Advanced Audio Recording", "Capture high-quality cough samples"),
-        Triple(Icons.Default.SmartToy, "AI Analysis", "Powered by cutting-edge machine learning"),
-        Triple(Icons.Default.BarChart, "Pattern Tracking", "Monitor your health trends over time"),
-        Triple(Icons.Default.Description, "Detailed Insights", "Educational health information and patterns")
+        Triple(Icons.Default.Mic, stringResource(R.string.feature_recording_title), stringResource(R.string.feature_recording_desc)),
+        Triple(Icons.Default.SmartToy, stringResource(R.string.feature_ai_title), stringResource(R.string.feature_ai_desc)),
+        Triple(Icons.Default.BarChart, stringResource(R.string.feature_tracking_title), stringResource(R.string.feature_tracking_desc)),
+        Triple(Icons.Default.Description, stringResource(R.string.feature_insights_title), stringResource(R.string.feature_insights_desc))
     )
     
     Column(
@@ -362,8 +365,9 @@ fun ModernAboutView() {
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Discover Features",
+            text = stringResource(R.string.onboarding_features_heading),
             fontSize = 34.sp, // Smaller to match iOS
+            lineHeight = wrappingHeadingLineHeight(40.sp),
             fontWeight = FontWeight.Bold,
             color = Color.White,
             modifier = Modifier.padding(bottom = 40.dp)
@@ -407,9 +411,9 @@ fun ModernHowItWorksView() {
     var currentStep by remember { mutableStateOf(0) }
     
     val steps = listOf(
-        StepData("1", "Record", "Tap and cough naturally", Icons.Default.Mic, CoughColors.Blue),
-        StepData("2", "Analyze", "AI processes your audio", Icons.Default.GraphicEq, CoughColors.Purple),
-        StepData("3", "Results", "View detailed insights", Icons.Default.BarChart, CoughColors.Green)
+        StepData("1", stringResource(R.string.step_record_title), stringResource(R.string.step_record_desc), Icons.Default.Mic, CoughColors.Blue),
+        StepData("2", stringResource(R.string.step_analyze_title), stringResource(R.string.step_analyze_desc), Icons.Default.GraphicEq, CoughColors.Purple),
+        StepData("3", stringResource(R.string.step_results_title), stringResource(R.string.step_results_desc), Icons.Default.BarChart, CoughColors.Green)
     )
     
     LaunchedEffect(Unit) {
@@ -435,10 +439,12 @@ fun ModernHowItWorksView() {
         Spacer(modifier = Modifier.weight(0.3f))
         
         Text(
-            text = "How It Works",
+            text = stringResource(R.string.onboarding_how_heading),
             fontSize = 34.sp,
             fontWeight = FontWeight.Bold,
             color = Color.White,
+            textAlign = TextAlign.Center,
+            lineHeight = wrappingHeadingLineHeight(40.sp),
             modifier = Modifier.padding(bottom = 60.dp)
         )
         
@@ -469,10 +475,10 @@ fun ModernPrivacyView() {
     }
     
     val privacyFeatures = listOf(
-        Triple(Icons.Default.Lock, "Secure Cloud Processing", CoughColors.Purple),
-        Triple(Icons.Default.PersonOff, "Anonymous by Default", CoughColors.Blue),
-        Triple(Icons.Default.SmartToy, "AI Doesn't Train on Your Data", CoughColors.Green),
-        Triple(Icons.Default.Delete, "Delete Anytime", CoughColors.Red)
+        Triple(Icons.Default.Lock, stringResource(R.string.privacy_secure_cloud), CoughColors.Purple),
+        Triple(Icons.Default.PersonOff, stringResource(R.string.privacy_anonymous), CoughColors.Blue),
+        Triple(Icons.Default.SmartToy, stringResource(R.string.privacy_no_training), CoughColors.Green),
+        Triple(Icons.Default.Delete, stringResource(R.string.privacy_delete_anytime), CoughColors.Red)
     )
     
     Column(
@@ -532,10 +538,12 @@ fun ModernPrivacyView() {
         Spacer(modifier = Modifier.height(50.dp))
         
         Text(
-            text = "Your Privacy First",
+            text = stringResource(R.string.privacy_heading),
             fontSize = 34.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.White
+            color = Color.White,
+            textAlign = TextAlign.Center,
+            lineHeight = wrappingHeadingLineHeight(42.sp)
         )
         
         Spacer(modifier = Modifier.height(50.dp))
@@ -624,16 +632,18 @@ fun ModernGetStartedView(onComplete: () -> Unit) {
         Spacer(modifier = Modifier.height(50.dp))
         
         Text(
-            text = "Ready to Begin!",
+            text = stringResource(R.string.ready_heading),
             fontSize = 36.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.White
+            color = Color.White,
+            textAlign = TextAlign.Center,
+            lineHeight = wrappingHeadingLineHeight(42.sp)
         )
         
         Spacer(modifier = Modifier.height(20.dp))
         
         Text(
-            text = "Your journey to better health awareness\nstarts now",
+            text = stringResource(R.string.ready_subtitle),
             fontSize = 18.sp,
             color = CoughColors.WhiteOpacity80,
             textAlign = TextAlign.Center,
@@ -673,7 +683,7 @@ fun ModernGetStartedView(onComplete: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Start Using Cough Checker",
+                        text = stringResource(R.string.start_button),
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Medium,
                         color = Color.White
@@ -818,7 +828,7 @@ fun StepCard(
             Spacer(modifier = Modifier.height(30.dp))
             
             Text(
-                text = "Step ${step.number}",
+                text = stringResource(R.string.step_label, step.number),
                 fontSize = 14.sp,
                 color = CoughColors.WhiteOpacity70
             )

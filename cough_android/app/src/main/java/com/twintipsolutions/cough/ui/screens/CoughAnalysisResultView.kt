@@ -4,6 +4,13 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
+import androidx.compose.ui.res.stringResource
+import com.twintipsolutions.cough.R
+import com.twintipsolutions.cough.ui.coughTypeLabel
+import com.twintipsolutions.cough.ui.likelihoodLabel
+import com.twintipsolutions.cough.ui.severityLabel
+import com.twintipsolutions.cough.ui.urgencyLabel
+import com.twintipsolutions.cough.ui.wrappingHeadingLineHeight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -96,14 +103,16 @@ fun CoughAnalysisResultView(
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = if (result.coughType == "none") "No Cough Detected" else "Analysis Complete",
+                text = if (result.coughType == "none") stringResource(R.string.no_cough_detected) else stringResource(R.string.analysis_complete),
                 color = Color.White,
                 fontSize = 32.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                lineHeight = wrappingHeadingLineHeight(38.sp)
             )
 
             Text(
-                text = formatTimestamp(result.timestamp),
+                text = formatTimestamp(result.timestamp, stringResource(R.string.date_pattern_day)),
                 modifier = Modifier.padding(top = 8.dp),
                 color = Color.White.copy(alpha = 0.7f),
                 fontSize = 16.sp
@@ -120,15 +129,15 @@ fun CoughAnalysisResultView(
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         ResultCard(
-                            title = "Type",
-                            value = result.coughType.replaceFirstChar { it.titlecase() },
+                            title = stringResource(R.string.label_type),
+                            value = coughTypeLabel(result.coughType).replaceFirstChar { it.titlecase() },
                             icon = Icons.Default.GraphicEq,
                             color = Color(0xFF2196F3),
                             modifier = Modifier.weight(1f)
                         )
                         ResultCard(
-                            title = "Severity",
-                            value = result.severity.replaceFirstChar { it.titlecase() },
+                            title = stringResource(R.string.label_severity),
+                            value = severityLabel(result.severity).replaceFirstChar { it.titlecase() },
                             icon = Icons.Default.Info,
                             color = result.severityColor,
                             modifier = Modifier.weight(1f)
@@ -149,22 +158,24 @@ fun CoughAnalysisResultView(
                             modifier = Modifier.size(28.dp)
                         )
                         Spacer(modifier = Modifier.width(12.dp))
-                        Column {
+                        // Takes the space left of the confidence text, so a long
+                        // translated value wraps instead of running into it.
+                        Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Medical Attention",
+                                text = stringResource(R.string.label_medical_attention),
                                 color = Color.White.copy(alpha = 0.7f),
                                 fontSize = 12.sp
                             )
                             Text(
-                                text = result.urgency.replaceFirstChar { it.titlecase() },
+                                text = urgencyLabel(result.urgency).replaceFirstChar { it.titlecase() },
                                 color = Color.White,
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
                         }
-                        Spacer(modifier = Modifier.weight(1f))
+                        Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "${(result.confidence * 100).toInt()}% Confidence",
+                            text = stringResource(R.string.confidence_percent, (result.confidence * 100).toInt()),
                             color = Color.White.copy(alpha = 0.6f),
                             fontSize = 12.sp
                         )
@@ -178,14 +189,14 @@ fun CoughAnalysisResultView(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "No cough was detected in this recording",
+                            text = stringResource(R.string.no_cough_message),
                             color = Color.White.copy(alpha = 0.9f),
                             fontSize = 15.sp,
                             textAlign = TextAlign.Center
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Please record a clear cough sound for analysis",
+                            text = stringResource(R.string.no_cough_hint),
                             color = Color.White.copy(alpha = 0.7f),
                             fontSize = 13.sp,
                             textAlign = TextAlign.Center
@@ -200,7 +211,7 @@ fun CoughAnalysisResultView(
             if (result.characteristics.isNotEmpty() && result.coughType != "none") {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "Characteristics",
+                        text = stringResource(R.string.section_characteristics),
                         modifier = Modifier.padding(bottom = 12.dp),
                         color = Color.White,
                         fontSize = 20.sp,
@@ -236,7 +247,7 @@ fun CoughAnalysisResultView(
             if (result.potentialCauses.isNotEmpty()) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "Potential Causes",
+                        text = stringResource(R.string.section_potential_causes),
                         modifier = Modifier.padding(bottom = 12.dp),
                         color = Color.White,
                         fontSize = 20.sp,
@@ -255,7 +266,7 @@ fun CoughAnalysisResultView(
             if (result.managementApproaches.isNotEmpty()) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "Commonly Discussed Management Approaches",
+                        text = stringResource(R.string.section_management),
                         modifier = Modifier.padding(bottom = 12.dp),
                         color = Color.White,
                         fontSize = 20.sp,
@@ -285,7 +296,7 @@ fun CoughAnalysisResultView(
                         }
                     }
                     Text(
-                        text = "These are general approaches discussed in medical literature. Always consult a healthcare provider for personalized advice.",
+                        text = stringResource(R.string.management_disclaimer),
                         modifier = Modifier.padding(top = 8.dp),
                         color = Color.White.copy(alpha = 0.6f),
                         fontSize = 11.sp,
@@ -299,15 +310,15 @@ fun CoughAnalysisResultView(
             // Sound Analysis
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "Sound Analysis",
+                    text = stringResource(R.string.section_sound_analysis),
                     modifier = Modifier.padding(bottom = 12.dp),
                     color = Color.White,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.SemiBold
                 )
-                SoundAnalysisRow(label = "Pattern", value = result.soundPattern)
-                SoundAnalysisRow(label = "Frequency", value = result.frequency)
-                SoundAnalysisRow(label = "Duration", value = result.duration)
+                SoundAnalysisRow(label = stringResource(R.string.label_pattern), value = result.soundPattern)
+                SoundAnalysisRow(label = stringResource(R.string.label_frequency), value = result.frequency)
+                SoundAnalysisRow(label = stringResource(R.string.label_duration), value = result.duration)
             }
 
             Spacer(modifier = Modifier.height(20.dp))
@@ -316,7 +327,7 @@ fun CoughAnalysisResultView(
             if (result.additionalNotes.isNotEmpty()) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "Additional Notes",
+                        text = stringResource(R.string.section_additional_notes),
                         modifier = Modifier.padding(bottom = 12.dp),
                         color = Color.White,
                         fontSize = 20.sp,
@@ -338,7 +349,7 @@ fun CoughAnalysisResultView(
 
             // Disclaimer
             Text(
-                text = "This analysis is for informational purposes only and should not replace professional medical advice. Please consult a healthcare provider for proper diagnosis and treatment.",
+                text = stringResource(R.string.result_disclaimer),
                 color = Color.White.copy(alpha = 0.5f),
                 fontSize = 12.sp,
                 textAlign = TextAlign.Center,
@@ -350,31 +361,31 @@ fun CoughAnalysisResultView(
             // Medical References
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "Medical References",
+                    text = stringResource(R.string.section_medical_references),
                     modifier = Modifier.padding(bottom = 12.dp),
                     color = Color.White,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.SemiBold
                 )
                 GlassmorphicCard(modifier = Modifier.fillMaxWidth()) {
-                    MedicalReferenceItem("MedlinePlus - NIH Health Information") {
+                    MedicalReferenceItem(stringResource(R.string.ref_medlineplus)) {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://medlineplus.gov/")))
                     }
-                    MedicalReferenceItem("CDC - Centers for Disease Control") {
+                    MedicalReferenceItem(stringResource(R.string.ref_cdc)) {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.cdc.gov/")))
                     }
-                    MedicalReferenceItem("NCBI - National Center for Biotechnology") {
+                    MedicalReferenceItem(stringResource(R.string.ref_ncbi)) {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.ncbi.nlm.nih.gov/")))
                     }
-                    MedicalReferenceItem("NHS - UK National Health Service") {
+                    MedicalReferenceItem(stringResource(R.string.ref_nhs)) {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.nhs.uk/")))
                     }
-                    MedicalReferenceItem("WHO - World Health Organization") {
+                    MedicalReferenceItem(stringResource(R.string.ref_who)) {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.who.int/")))
                     }
                 }
                 Text(
-                    text = "AI analysis is based on patterns from medical literature. Sources are provided for educational reference only.",
+                    text = stringResource(R.string.references_note),
                     modifier = Modifier.padding(top = 8.dp),
                     color = Color.White.copy(alpha = 0.4f),
                     fontSize = 11.sp,
@@ -398,7 +409,7 @@ fun CoughAnalysisResultView(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Report harmful content",
+                    text = stringResource(R.string.report_button),
                     color = Color.Red.copy(alpha = 0.8f),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium
@@ -418,7 +429,7 @@ fun CoughAnalysisResultView(
         ) {
             Icon(
                 imageVector = Icons.Default.Close,
-                contentDescription = "Close",
+                contentDescription = stringResource(R.string.close),
                 tint = Color.White.copy(alpha = 0.6f),
                 modifier = Modifier.size(30.dp)
             )
@@ -469,7 +480,8 @@ private fun ResultCard(
             text = value,
             color = Color.White,
             fontSize = 18.sp,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center
         )
     }
 }
@@ -514,7 +526,7 @@ private fun PotentialCauseCard(cause: PotentialCause) {
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "(${cause.likelihood})",
+                text = stringResource(R.string.likelihood_in_parentheses, likelihoodLabel(cause.likelihood)),
                 color = cause.likelihoodColor,
                 fontSize = 14.sp
             )
@@ -602,11 +614,11 @@ private fun ReportDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Report Harmful Content") },
+        title = { Text(stringResource(R.string.report_title)) },
         text = {
             Column {
                 Text(
-                    text = "Please describe why you believe this content may be harmful or inappropriate.",
+                    text = stringResource(R.string.report_prompt),
                     fontSize = 14.sp
                 )
                 Spacer(modifier = Modifier.height(16.dp))
@@ -616,7 +628,7 @@ private fun ReportDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 120.dp),
-                    placeholder = { Text("Describe the issue...") },
+                    placeholder = { Text(stringResource(R.string.report_placeholder)) },
                     maxLines = 6
                 )
                 Text(
@@ -635,12 +647,12 @@ private fun ReportDialog(
                 onClick = onSubmit,
                 enabled = reportText.trim().isNotEmpty()
             ) {
-                Text("Submit Report")
+                Text(stringResource(R.string.report_submit))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.cancel))
             }
         }
     )
@@ -685,7 +697,7 @@ private fun submitReport(
     }
 }
 
-private fun formatTimestamp(timestamp: Double): String {
+private fun formatTimestamp(timestamp: Double, pattern: String): String {
     val date = Date(CoughTimestamp.toEpochMillis(timestamp))
-    return SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).format(date)
+    return SimpleDateFormat(pattern, Locale.getDefault()).format(date)
 }

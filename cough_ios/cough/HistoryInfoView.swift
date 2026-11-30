@@ -34,7 +34,7 @@ struct HistoryInfoView: View {
                 VStack(spacing: 0) {
                     // Title
                     HStack {
-                        Text(selectedTab == 0 ? "History" : "Information")
+                        Text(selectedTab == 0 ? String(localized: "History") : String(localized: "Information"))
                             .font(.largeTitle)
                             .fontWeight(.bold)
                             .foregroundColor(.white)
@@ -47,11 +47,11 @@ struct HistoryInfoView: View {
                     
                     // Tab selector
                     HStack(spacing: 0) {
-                        TabButton(title: "History", isSelected: selectedTab == 0) {
+                        TabButton(title: String(localized: "History"), isSelected: selectedTab == 0) {
                             withAnimation { selectedTab = 0 }
                         }
                         
-                        TabButton(title: "Info", isSelected: selectedTab == 1) {
+                        TabButton(title: String(localized: "Info"), isSelected: selectedTab == 1) {
                             withAnimation { selectedTab = 1 }
                         }
                     }
@@ -206,10 +206,10 @@ struct InfoTabView: View {
                         .foregroundColor(.white)
                     
                     VStack(alignment: .leading, spacing: 12) {
-                        InfoRow(icon: "person.fill", text: "For human coughs only")
-                        InfoRow(icon: "graduationcap.fill", text: "Educational purposes - not medical advice")
-                        InfoRow(icon: "waveform.circle", text: "Record in quiet environment for best results")
-                        InfoRow(icon: "speaker.slash.fill", text: "Background noise affects accuracy")
+                        InfoRow(icon: "person.fill", text: String(localized: "For human coughs only"))
+                        InfoRow(icon: "graduationcap.fill", text: String(localized: "Educational purposes - not medical advice"))
+                        InfoRow(icon: "waveform.circle", text: String(localized: "Record in quiet environment for best results"))
+                        InfoRow(icon: "speaker.slash.fill", text: String(localized: "Background noise affects accuracy"))
                     }
                     .padding()
                     .background(

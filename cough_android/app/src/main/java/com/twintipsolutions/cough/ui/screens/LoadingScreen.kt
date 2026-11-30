@@ -9,6 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.twintipsolutions.cough.R
 
 @Composable
 fun LoadingScreen() {
@@ -21,7 +23,7 @@ fun LoadingScreen() {
         ) {
             CircularProgressIndicator(color = Color.White)
             Spacer(modifier = Modifier.height(16.dp))
-            Text("Loading...", color = Color.White, fontSize = 16.sp)
+            Text(stringResource(R.string.loading), color = Color.White, fontSize = 16.sp)
         }
     }
 }

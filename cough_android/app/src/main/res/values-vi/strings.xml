@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_language_code">vi</string>
+
+    <string name="date_pattern_day">d MMM, yyyy</string>
+    <string name="date_pattern_day_time">HH:mm, d MMM, yyyy</string>
+
+    <string name="loading">Đang tải...</string>
+
+    <string name="onboarding_tagline">Thông tin sức khỏe nhờ AI</string>
+    <string name="onboarding_swipe">Vuốt để tiếp tục</string>
+    <string name="onboarding_features_heading">Khám phá tính năng</string>
+    <string name="feature_recording_title">Ghi âm nâng cao</string>
+    <string name="feature_recording_desc">Thu mẫu tiếng ho chất lượng cao</string>
+    <string name="feature_ai_title">Phân tích bằng AI</string>
+    <string name="feature_ai_desc">Sử dụng công nghệ học máy tiên tiến</string>
+    <string name="feature_tracking_title">Theo dõi diễn biến</string>
+    <string name="feature_tracking_desc">Theo dõi xu hướng sức khỏe của bạn theo thời gian</string>
+    <string name="feature_insights_title">Thông tin chi tiết</string>
+    <string name="feature_insights_desc">Thông tin và xu hướng sức khỏe mang tính giáo dục</string>
+    <string name="onboarding_how_heading">Cách hoạt động</string>
+    <string name="step_label">Bước %1$s</string>
+    <string name="step_record_title">Ghi âm</string>
+    <string name="step_record_desc">Chạm rồi ho tự nhiên</string>
+    <string name="step_analyze_title">Phân tích</string>
+    <string name="step_analyze_desc">AI xử lý âm thanh của bạn</string>
+    <string name="step_results_title">Kết quả</string>
+    <string name="step_results_desc">Xem thông tin chi tiết</string>
+    <string name="privacy_heading">Quyền riêng tư là trên hết</string>
+    <string name="privacy_secure_cloud">Xử lý an toàn trên đám mây</string>
+    <string name="privacy_anonymous">Ẩn danh theo mặc định</string>
+    <string name="privacy_no_training">AI không dùng dữ liệu của bạn để huấn luyện</string>
+    <string name="privacy_delete_anytime">Xóa dữ liệu bất cứ lúc nào</string>
+    <string name="ready_heading">Sẵn sàng bắt đầu!</string>
+    <string name="ready_subtitle">Hành trình nâng cao nhận thức\nvề sức khỏe bắt đầu từ bây giờ</string>
+    <string name="start_button">Bắt đầu dùng Cough Checker</string>
+
+    <string name="analyzing">Đang phân tích...</string>
+    <string name="recording_time">Đang ghi... %1$s giây</string>
+    <string name="tap_to_analyze">Chạm để phân tích</string>
+    <string name="history_info_button">Lịch sử &amp; Thông tin</string>
+    <string name="mic_permission_title">Cần quyền truy cập micrô</string>
+    <string name="mic_permission_message">Ứng dụng này cần quyền truy cập micrô để ghi âm và phân tích tiếng ho của bạn. Vui lòng cấp quyền để tiếp tục.</string>
+    <string name="grant_permission">Cấp quyền</string>
+    <string name="cancel">Hủy</string>
+    <string name="dismiss">Bỏ qua</string>
+
+    <string name="error_mic_permission">Cần cấp quyền micrô để phân tích tiếng ho của bạn</string>
+    <string name="error_start_recording">Không thể bắt đầu ghi âm: %1$s</string>
+    <string name="error_stop_recording">Không thể dừng ghi âm: %1$s</string>
+    <string name="error_parse_analysis">Không thể đọc kết quả phân tích: %1$s</string>
+    <string name="error_analysis_failed">Phân tích không thành công: %1$s</string>
+    <string name="error_analyze">Không thể phân tích: %1$s</string>
+    <string name="error_missing_results">Định dạng phản hồi không hợp lệ: thiếu kết quả</string>
+    <string name="error_missing_insights">Định dạng phản hồi không hợp lệ: thiếu thông tin phân tích</string>
+
+    <string name="no_cough_detected">Không phát hiện tiếng ho</string>
+    <string name="analysis_complete">Đã phân tích xong</string>
+    <string name="label_type">Loại</string>
+    <string name="label_severity">Mức độ</string>
+    <string name="label_medical_attention">Thăm khám y tế</string>
+    <string name="confidence_percent">Độ tin cậy %1$d%%</string>
+    <string name="no_cough_message">Không phát hiện tiếng ho trong bản ghi âm này</string>
+    <string name="no_cough_hint">Vui lòng ghi âm tiếng ho rõ ràng để phân tích</string>
+    <string name="section_characteristics">Đặc điểm</string>
+    <string name="section_potential_causes">Nguyên nhân có thể</string>
+    <string name="section_management">Các cách xử trí thường được đề cập</string>
+    <string name="management_disclaimer">Đây là những cách xử trí chung được đề cập trong tài liệu y khoa. Hãy luôn tham khảo ý kiến chuyên gia y tế để được tư vấn phù hợp với bạn.</string>
+    <string name="section_sound_analysis">Phân tích âm thanh</string>
+    <string name="label_pattern">Kiểu âm thanh</string>
+    <string name="label_frequency">Tần suất</string>
+    <string name="label_duration">Thời lượng</string>
+    <string name="section_additional_notes">Ghi chú thêm</string>
+    <string name="result_disclaimer">Phân tích này chỉ nhằm mục đích cung cấp thông tin và không nên thay thế cho tư vấn y khoa chuyên môn. Vui lòng tham khảo ý kiến chuyên gia y tế để được chẩn đoán và điều trị phù hợp.</string>
+    <string name="section_medical_references">Tài liệu tham khảo y khoa</string>
+    <string name="ref_medlineplus">MedlinePlus - Thông tin sức khỏe của NIH</string>
+    <string name="ref_cdc">CDC - Trung tâm Kiểm soát Dịch bệnh</string>
+    <string name="ref_ncbi">NCBI - Trung tâm Công nghệ Sinh học Quốc gia</string>
+    <string name="ref_nhs">NHS - Dịch vụ Y tế Quốc gia Anh</string>
+    <string name="ref_who">WHO - Tổ chức Y tế Thế giới</string>
+    <string name="references_note">Phân tích của AI dựa trên các kiểu mẫu trong tài liệu y khoa. Các nguồn chỉ được cung cấp để tham khảo với mục đích giáo dục.</string>
+    <string name="report_button">Báo cáo nội dung có hại</string>
+    <string name="report_title">Báo cáo nội dung có hại</string>
+    <string name="report_prompt">Vui lòng mô tả lý do bạn cho rằng nội dung này có thể gây hại hoặc không phù hợp.</string>
+    <string name="report_placeholder">Mô tả vấn đề...</string>
+    <string name="report_submit">Gửi báo cáo</string>
+    <string name="close">Đóng</string>
+
+    <string name="cough_type_dry">ho khan</string>
+    <string name="cough_type_wet">ho có đờm</string>
+    <string name="cough_type_productive">ho long đờm</string>
+    <string name="cough_type_barking">ho ông ổng</string>
+    <string name="cough_type_whooping">ho có tiếng rít</string>
+    <string name="cough_type_unknown">không xác định</string>
+    <string name="cough_type_none">không có</string>
+    <string name="severity_mild">nhẹ</string>
+    <string name="severity_moderate">vừa</string>
+    <string name="severity_severe">nặng</string>
+    <string name="severity_unknown">không xác định</string>
+    <string name="severity_none">không có</string>
+    <string name="likelihood_low">thấp</string>
+    <string name="likelihood_medium">trung bình</string>
+    <string name="likelihood_high">cao</string>
+    <string name="urgency_routine">không gấp</string>
+    <string name="urgency_soon">nên khám sớm</string>
+    <string name="urgency_urgent">nên khám ngay</string>
+    <string name="urgency_none">không có</string>
+    <string name="likelihood_in_parentheses">(%1$s)</string>
+
+    <string name="history_title">Lịch sử</string>
+    <string name="info_title">Thông tin</string>
+    <string name="tab_history">Lịch sử</string>
+    <string name="tab_info">Thông tin</string>
+    <string name="delete_account">Xóa tài khoản</string>
+    <string name="delete_account_message">Thao tác này sẽ xóa vĩnh viễn tài khoản và toàn bộ lịch sử phân tích của bạn. Bạn không thể hoàn tác thao tác này.</string>
+    <string name="delete">Xóa</string>
+    <string name="no_history_title">Chưa có lịch sử phân tích</string>
+    <string name="no_history_message">Các lần phân tích tiếng ho của bạn sẽ hiển thị ở đây</string>
+    <plurals name="analyses_recorded">
+        <item quantity="other">Đã ghi nhận %d lần phân tích</item>
+    </plurals>
+    <string name="percent_value">%1$d%%</string>
+    <string name="confidence_caption">độ tin cậy</string>
+    <string name="view_details">Xem chi tiết</string>
+    <string name="important_notes">Lưu ý quan trọng</string>
+    <string name="note_human_only">Chỉ dành cho tiếng ho của người</string>
+    <string name="note_educational">Mục đích giáo dục - không phải tư vấn y khoa</string>
+    <string name="note_quiet">Ghi âm ở nơi yên tĩnh để có kết quả tốt nhất</string>
+    <string name="note_noise">Tiếng ồn xung quanh ảnh hưởng đến độ chính xác</string>
+    <string name="account">Tài khoản</string>
+    <string name="support">Hỗ trợ</string>
+    <string name="rate_app">Đánh giá Cough Checker</string>
+    <string name="legal">Pháp lý</string>
+    <string name="privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="version_label">Phiên bản %1$s</string>
+</resources>

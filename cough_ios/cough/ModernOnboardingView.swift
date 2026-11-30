@@ -218,16 +218,17 @@ struct ModernAboutView: View {
     @State private var showFeatures = false
     
     let features = [
-        ("mic.circle.fill", "Advanced Audio Recording", "Capture high-quality cough samples"),
-        ("brain", "AI Analysis", "Powered by cutting-edge machine learning"),
-        ("chart.xyaxis.line", "Pattern Tracking", "Monitor your health trends over time"),
-        ("doc.text.magnifyingglass", "Detailed Insights", "Educational health information and patterns")
+        ("mic.circle.fill", String(localized: "Advanced Audio Recording"), String(localized: "Capture high-quality cough samples")),
+        ("brain", String(localized: "AI Analysis"), String(localized: "Powered by cutting-edge machine learning")),
+        ("chart.xyaxis.line", String(localized: "Pattern Tracking"), String(localized: "Monitor your health trends over time")),
+        ("doc.text.magnifyingglass", String(localized: "Detailed Insights"), String(localized: "Educational health information and patterns"))
     ]
     
     var body: some View {
         VStack(spacing: 25) {
             Text("Discover Features")
                 .font(.system(size: 42, weight: .bold, design: .rounded))
+                .l10nTitle()
                 .foregroundColor(.white)
                 .padding(.top, 60)
             
@@ -265,15 +266,16 @@ struct ModernHowItWorksView: View {
     @State private var timer: Timer?
     
     let steps = [
-        ("1", "Record", "Tap and cough naturally", "mic.circle.fill", Color.blue),
-        ("2", "Analyze", "AI processes your audio", "waveform", Color.purple),
-        ("3", "Results", "View detailed insights", "chart.bar.fill", Color.green)
+        ("1", String(localized: "Record"), String(localized: "Tap and cough naturally"), "mic.circle.fill", Color.blue),
+        ("2", String(localized: "Analyze"), String(localized: "AI processes your audio"), "waveform", Color.purple),
+        ("3", String(localized: "Results"), String(localized: "View detailed insights"), "chart.bar.fill", Color.green)
     ]
     
     var body: some View {
         VStack {
             Text("How It Works")
                 .font(.system(size: 42, weight: .bold, design: .rounded))
+                .l10nTitle()
                 .foregroundColor(.white)
                 .padding(.top, 80)
                 .padding(.bottom, 80)
@@ -333,10 +335,10 @@ struct ModernPrivacyView: View {
     @State private var showItems = false
     
     let privacyFeatures = [
-        ("lock.shield.fill", "Secure Cloud Processing", Color.purple),
-        ("person.crop.circle.badge.xmark", "Anonymous by Default", Color.blue),
-        ("brain.head.profile", "AI Doesn't Train on Your Data", Color.green),
-        ("trash.circle.fill", "Delete Anytime", Color.red)
+        ("lock.shield.fill", String(localized: "Secure Cloud Processing"), Color.purple),
+        ("person.crop.circle.badge.xmark", String(localized: "Anonymous by Default"), Color.blue),
+        ("brain.head.profile", String(localized: "AI Doesn't Train on Your Data"), Color.green),
+        ("trash.circle.fill", String(localized: "Delete Anytime"), Color.red)
     ]
     
     var body: some View {
@@ -371,6 +373,7 @@ struct ModernPrivacyView: View {
             
             Text("Your Privacy First")
                 .font(.system(size: 38, weight: .bold, design: .rounded))
+                .l10nTitle()
                 .foregroundColor(.white)
             
             VStack(spacing: 20) {
@@ -429,6 +432,7 @@ struct ModernGetStartedView: View {
             VStack(spacing: 20) {
                 Text("Ready to Begin!")
                     .font(.system(size: 42, weight: .bold, design: .rounded))
+                    .l10nTitle()
                     .foregroundColor(.white)
                 
                 Text("Your journey to better health awareness starts now")
@@ -577,6 +581,7 @@ struct PrivacyFeatureRow: View {
             Text(text)
                 .font(.body)
                 .foregroundColor(.white)
+                .l10nWrap()
             
             Spacer()
         }

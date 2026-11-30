@@ -145,7 +145,7 @@ struct ModernContentView: View {
                                         .animation(.easeInOut(duration: 0.3), value: audioRecorder.isRecording)
                                     
                                     if audioRecorder.isRecording {
-                                        Text(String(format: "Recording... %.1fs", audioRecorder.recordingTime))
+                                        Text(AppLanguage.recordingLabel(seconds: audioRecorder.recordingTime))
                                             .font(.headline)
                                             .foregroundColor(.white)
                                     } else {
@@ -172,7 +172,7 @@ struct ModernContentView: View {
                         showHistory = true
                         Analytics.logEvent("history_opened", parameters: nil)
                     }) {
-                        NavigationButton(icon: "clock.arrow.circlepath", label: "History & Info", isActive: true)
+                        NavigationButton(icon: "clock.arrow.circlepath", label: String(localized: "History & Info"), isActive: true)
                     }
                     .buttonStyle(PlainButtonStyle())
                     .zIndex(10)

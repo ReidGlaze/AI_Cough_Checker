@@ -89,6 +89,10 @@ struct coughApp: App {
             .onAppear {
                 print("App WindowGroup appeared, hasCompletedOnboarding: \(hasCompletedOnboarding)")
             }
+            #if DEBUG
+            // Debug builds only: `-l10nScreen <name>` shows a sample screen.
+            .overlay { DebugL10nScreen.requestedView }
+            #endif
         }
     }
 }

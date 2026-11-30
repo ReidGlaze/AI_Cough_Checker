@@ -1,6 +1,8 @@
 package com.twintipsolutions.cough.ui.screens
 
 import android.Manifest
+import androidx.compose.ui.res.stringResource
+import com.twintipsolutions.cough.R
 import com.twintipsolutions.cough.domain.model.CoughAnalysisResult
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
@@ -239,7 +241,7 @@ fun ModernContentView() {
                 Spacer(modifier = Modifier.height(40.dp))
                 
                 Text(
-                    text = "Cough Checker",
+                    text = stringResource(R.string.brand_title),
                     fontSize = 42.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
@@ -345,7 +347,7 @@ fun ModernContentView() {
                                     Spacer(modifier = Modifier.height(15.dp))
                                     
                                     Text(
-                                        text = "Analyzing...",
+                                        text = stringResource(R.string.analyzing),
                                         fontSize = 17.sp,
                                         fontWeight = FontWeight.Medium,
                                         color = Color.White
@@ -380,9 +382,9 @@ fun ModernContentView() {
                                     
                                     Text(
                                         text = if (isRecording) {
-                                            "Recording... ${String.format("%.1f", recordingTime)}s"
+                                            stringResource(R.string.recording_time, String.format("%.1f", recordingTime))
                                         } else {
-                                            "Tap to Analyze"
+                                            stringResource(R.string.tap_to_analyze)
                                         },
                                         fontSize = 18.sp,
                                         fontWeight = FontWeight.Normal,
@@ -438,7 +440,7 @@ fun ModernContentView() {
                         Spacer(modifier = Modifier.height(8.dp))
                         
                         Text(
-                            text = "History & Info",
+                            text = stringResource(R.string.history_info_button),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Normal,
                             color = Color.White,
@@ -465,8 +467,8 @@ fun ModernContentView() {
     if (showPermissionDialog) {
         AlertDialog(
             onDismissRequest = { showPermissionDialog = false },
-            title = { Text("Microphone Permission Required") },
-            text = { Text("This app needs access to your microphone to record and analyze your cough. Please grant the permission to continue.") },
+            title = { Text(stringResource(R.string.mic_permission_title)) },
+            text = { Text(stringResource(R.string.mic_permission_message)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -474,14 +476,14 @@ fun ModernContentView() {
                         recordAudioPermission.launchPermissionRequest()
                     }
                 ) {
-                    Text("Grant Permission")
+                    Text(stringResource(R.string.grant_permission))
                 }
             },
             dismissButton = {
                 TextButton(
                     onClick = { showPermissionDialog = false }
                 ) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )
@@ -495,7 +497,7 @@ fun ModernContentView() {
                 TextButton(
                     onClick = { /* Clear error */ }
                 ) {
-                    Text("Dismiss")
+                    Text(stringResource(R.string.dismiss))
                 }
             }
         ) {

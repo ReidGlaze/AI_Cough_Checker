@@ -5,6 +5,11 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
+import androidx.compose.ui.res.stringResource
+import com.twintipsolutions.cough.R
+import androidx.compose.ui.res.pluralStringResource
+import com.twintipsolutions.cough.ui.coughTypeLabel
+import com.twintipsolutions.cough.ui.severityLabel
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -71,7 +76,7 @@ fun HistoryInfoView(
     Column(modifier = Modifier.fillMaxSize()) {
         // Title
         Text(
-            text = if (selectedTab == 0) "History" else "Information",
+            text = if (selectedTab == 0) stringResource(R.string.history_title) else stringResource(R.string.info_title),
             modifier = Modifier
                 .padding(horizontal = 16.dp)
                 .padding(top = 20.dp, bottom = 20.dp),
@@ -88,12 +93,12 @@ fun HistoryInfoView(
                 .padding(bottom = 10.dp)
         ) {
             TabButton(
-                title = "History",
+                title = stringResource(R.string.tab_history),
                 isSelected = selectedTab == 0,
                 onClick = { selectedTab = 0 }
             )
             TabButton(
-                title = "Info",
+                title = stringResource(R.string.tab_info),
                 isSelected = selectedTab == 1,
                 onClick = { selectedTab = 1 }
             )
@@ -111,9 +116,9 @@ fun HistoryInfoView(
     if (showDeleteAccountDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteAccountDialog = false },
-            title = { Text("Delete Account") },
+            title = { Text(stringResource(R.string.delete_account)) },
             text = {
-                Text("This will permanently delete your account and all analysis history. This action cannot be undone.")
+                Text(stringResource(R.string.delete_account_message))
             },
             confirmButton = {
                 TextButton(
@@ -125,12 +130,12 @@ fun HistoryInfoView(
                         }
                     }
                 ) {
-                    Text("Delete", color = Color.Red)
+                    Text(stringResource(R.string.delete), color = Color.Red)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteAccountDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )
@@ -255,14 +260,14 @@ private fun HistoryTab(onAnalysisClick: (CoughAnalysisResult) -> Unit) {
                 )
                 Spacer(modifier = Modifier.height(20.dp))
                 Text(
-                    text = "No Analysis History",
+                    text = stringResource(R.string.no_history_title),
                     color = Color.White,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.SemiBold
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Your cough analyses will appear here",
+                    text = stringResource(R.string.no_history_message),
                     color = Color.White.copy(alpha = 0.7f),
                     fontSize = 15.sp
                 )
@@ -315,7 +320,7 @@ private fun HistoryTab(onAnalysisClick: (CoughAnalysisResult) -> Unit) {
 
                 item {
                     Text(
-                        text = "${analyses.size} analyses recorded",
+                        text = pluralStringResource(R.plurals.analyses_recorded, analyses.size, analyses.size),
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 20.dp),
@@ -358,7 +363,7 @@ private fun SwipeableHistoryItem(
             ) {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = "Delete",
+                    contentDescription = stringResource(R.string.delete),
                     tint = Color.White
                 )
             }
@@ -371,7 +376,7 @@ private fun SwipeableHistoryItem(
 }
 
 @Composable
-private fun HistoryItem(
+internal fun HistoryItem(
     analysis: CoughAnalysisResult,
     onClick: () -> Unit
 ) {
@@ -422,7 +427,7 @@ private fun HistoryItem(
             // Details
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = formatDate(analysis.timestamp),
+                    text = formatDate(analysis.timestamp, stringResource(R.string.date_pattern_day_time)),
                     color = Color.White,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium
@@ -437,7 +442,9 @@ private fun HistoryItem(
                     )
                     Spacer(modifier = Modifier.width(3.dp))
                     Text(
-                        text = analysis.coughType,
+                        text = coughTypeLabel(analysis.coughType),
+                        // A long translated type wraps; the severity keeps its room.
+                        modifier = Modifier.weight(1f, fill = false),
                         color = Color.White.copy(alpha = 0.7f),
                         fontSize = 13.sp
                     )
@@ -450,7 +457,7 @@ private fun HistoryItem(
                     )
                     Spacer(modifier = Modifier.width(3.dp))
                     Text(
-                        text = analysis.severity,
+                        text = severityLabel(analysis.severity),
                         color = analysis.severityColor,
                         fontSize = 13.sp
                     )
@@ -468,13 +475,13 @@ private fun HistoryItem(
             // Confidence
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    text = "${(analysis.confidence * 100).toInt()}%",
+                    text = stringResource(R.string.percent_value, (analysis.confidence * 100).toInt()),
                     color = Color.White,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium
                 )
                 Text(
-                    text = "confidence",
+                    text = stringResource(R.string.confidence_caption),
                     color = Color.White.copy(alpha = 0.5f),
                     fontSize = 11.sp
                 )
@@ -484,7 +491,7 @@ private fun HistoryItem(
 
             Icon(
                 imageVector = Icons.Default.KeyboardArrowRight,
-                contentDescription = "View details",
+                contentDescription = stringResource(R.string.view_details),
                 modifier = Modifier.size(20.dp),
                 tint = Color.White.copy(alpha = 0.5f)
             )
@@ -505,20 +512,20 @@ private fun InfoTab(onDeleteAccountClick: () -> Unit) {
         item {
             Column {
                 Text(
-                    text = "Important Notes",
+                    text = stringResource(R.string.important_notes),
                     modifier = Modifier.padding(bottom = 12.dp),
                     color = Color.White,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold
                 )
                 GlassmorphicCard(modifier = Modifier.fillMaxWidth()) {
-                    InfoRow(icon = Icons.Default.Person, text = "For human coughs only")
+                    InfoRow(icon = Icons.Default.Person, text = stringResource(R.string.note_human_only))
                     Spacer(modifier = Modifier.height(12.dp))
-                    InfoRow(icon = Icons.Default.Info, text = "Educational purposes - not medical advice")
+                    InfoRow(icon = Icons.Default.Info, text = stringResource(R.string.note_educational))
                     Spacer(modifier = Modifier.height(12.dp))
-                    InfoRow(icon = Icons.Default.GraphicEq, text = "Record in quiet environment for best results")
+                    InfoRow(icon = Icons.Default.GraphicEq, text = stringResource(R.string.note_quiet))
                     Spacer(modifier = Modifier.height(12.dp))
-                    InfoRow(icon = Icons.Default.VolumeOff, text = "Background noise affects accuracy")
+                    InfoRow(icon = Icons.Default.VolumeOff, text = stringResource(R.string.note_noise))
                 }
             }
         }
@@ -527,7 +534,7 @@ private fun InfoTab(onDeleteAccountClick: () -> Unit) {
         item {
             Column {
                 Text(
-                    text = "Account",
+                    text = stringResource(R.string.account),
                     modifier = Modifier.padding(bottom = 12.dp),
                     color = Color.White,
                     fontSize = 20.sp,
@@ -561,7 +568,7 @@ private fun InfoTab(onDeleteAccountClick: () -> Unit) {
                     // Delete Account
                     InfoItem(
                         icon = Icons.Default.Delete,
-                        text = "Delete Account",
+                        text = stringResource(R.string.delete_account),
                         onClick = onDeleteAccountClick
                     )
                 }
@@ -572,7 +579,7 @@ private fun InfoTab(onDeleteAccountClick: () -> Unit) {
         item {
             Column {
                 Text(
-                    text = "Support",
+                    text = stringResource(R.string.support),
                     modifier = Modifier.padding(bottom = 12.dp),
                     color = Color.White,
                     fontSize = 20.sp,
@@ -581,7 +588,7 @@ private fun InfoTab(onDeleteAccountClick: () -> Unit) {
                 GlassmorphicCard(modifier = Modifier.fillMaxWidth()) {
                     InfoItem(
                         icon = Icons.Default.Star,
-                        text = "Rate Cough Checker",
+                        text = stringResource(R.string.rate_app),
                         onClick = {
                             (context as? Activity)?.let {
                                 AppReviewManager.requestReviewManually(it)
@@ -596,7 +603,7 @@ private fun InfoTab(onDeleteAccountClick: () -> Unit) {
         item {
             Column {
                 Text(
-                    text = "Legal",
+                    text = stringResource(R.string.legal),
                     modifier = Modifier.padding(bottom = 12.dp),
                     color = Color.White,
                     fontSize = 20.sp,
@@ -605,7 +612,7 @@ private fun InfoTab(onDeleteAccountClick: () -> Unit) {
                 GlassmorphicCard(modifier = Modifier.fillMaxWidth()) {
                     InfoItem(
                         icon = Icons.Default.Lock,
-                        text = "Privacy Policy",
+                        text = stringResource(R.string.privacy_policy),
                         onClick = {
                             context.startActivity(
                                 Intent(Intent.ACTION_VIEW, Uri.parse("https://cough.twintipsolutions.com/privacy"))
@@ -619,7 +626,7 @@ private fun InfoTab(onDeleteAccountClick: () -> Unit) {
         // Version
         item {
             Text(
-                text = "Version ${getAppVersion(context)}",
+                text = stringResource(R.string.version_label, getAppVersion(context)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 20.dp),
@@ -714,9 +721,9 @@ private suspend fun deleteAccount(context: android.content.Context) {
     }
 }
 
-private fun formatDate(timestamp: Double): String {
+private fun formatDate(timestamp: Double, pattern: String): String {
     val date = Date(CoughTimestamp.toEpochMillis(timestamp))
-    return SimpleDateFormat("MMM d, yyyy h:mm a", Locale.getDefault()).format(date)
+    return SimpleDateFormat(pattern, Locale.getDefault()).format(date)
 }
 
 private fun getAppVersion(context: android.content.Context): String {

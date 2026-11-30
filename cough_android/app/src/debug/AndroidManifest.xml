@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Debug builds only: shows sample screens for checking translations.
+         This file is in the debug source set and is never part of a release. -->
+    <application>
+        <activity
+            android:name="com.twintipsolutions.cough.debug.DebugPreviewActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Cough" />
+    </application>
+</manifest>

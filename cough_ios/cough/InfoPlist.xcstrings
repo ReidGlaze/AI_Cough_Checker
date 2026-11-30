@@ -1,0 +1,42 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSMicrophoneUsageDescription": {
+      "comment": "Privacy - Microphone Usage Description",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cough Checker needs access to your microphone to record and analyze your cough sounds."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cough Checker necesita acceso a tu micrófono para grabar y analizar los sonidos de tu tos."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Cough Checker precisa de acesso ao seu microfone para gravar e analisar os sons da sua tosse."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cough Checker cần quyền truy cập micrô để ghi âm và phân tích tiếng ho của bạn."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cough Checker требуется доступ к микрофону, чтобы записывать и анализировать звуки вашего кашля."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

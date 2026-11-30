@@ -138,6 +138,18 @@ struct HistoryItemCard: View {
         return formatter
     }
     
+    private var typeLabel: some View {
+        Label(CoughDisplay.coughType(analysis.coughType), systemImage: "drop.fill")
+            .font(.caption)
+            .foregroundColor(.white.opacity(0.8))
+    }
+    
+    private var severityLabel: some View {
+        Label(CoughDisplay.severity(analysis.severity), systemImage: "gauge")
+            .font(.caption)
+            .foregroundColor(analysis.severityColor)
+    }
+    
     var body: some View {
         HStack(spacing: 15) {
             // Icon
@@ -157,14 +169,18 @@ struct HistoryItemCard: View {
                     .fontWeight(.semibold)
                     .foregroundColor(.white)
                 
-                HStack(spacing: 10) {
-                    Label(analysis.coughType.capitalized, systemImage: "drop.fill")
-                        .font(.caption)
-                        .foregroundColor(.white.opacity(0.8))
-                    
-                    Label(analysis.severity.capitalized, systemImage: "gauge")
-                        .font(.caption)
-                        .foregroundColor(analysis.severityColor)
+                if AppLanguage.aiLanguageCode == nil {
+                    HStack(spacing: 10) {
+                        typeLabel
+                        severityLabel
+                    }
+                } else {
+                    // Translated values can be longer than the English ones,
+                    // so each gets its own line instead of sharing one.
+                    VStack(alignment: .leading, spacing: 4) {
+                        typeLabel
+                        severityLabel
+                    }
                 }
                 
                 Text("\(analysis.duration)")
@@ -216,7 +232,7 @@ class HistoryViewModel: ObservableObject {
         Task {
             do {
                 guard let userId = Auth.auth().currentUser?.uid else {
-                    throw NSError(domain: "HistoryView", code: 401, userInfo: [NSLocalizedDescriptionKey: "User not authenticated"])
+                    throw NSError(domain: "HistoryView", code: 401, userInfo: [NSLocalizedDescriptionKey: String(localized: "User not authenticated")])
                 }
                 
                 // Delete directly from Firestore
@@ -239,7 +255,7 @@ class HistoryViewModel: ObservableObject {
                 await MainActor.run {
                     self.analyses.append(analysis)
                     self.analyses.sort { $0.timestamp > $1.timestamp }
-                    self.errorMessage = "Failed to delete: \(error.localizedDescription)"
+                    self.errorMessage = String(localized: "Failed to delete: \(error.localizedDescription)")
                     print("Error deleting analysis: \(error)")
                 }
             }
@@ -298,7 +314,7 @@ class HistoryViewModel: ObservableObject {
                 } else {
                     await MainActor.run {
                         self.isLoading = false
-                        self.errorMessage = "Invalid data format"
+                        self.errorMessage = String(localized: "Invalid data format")
                     }
                 }
             } catch {
