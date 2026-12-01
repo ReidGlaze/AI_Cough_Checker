@@ -6,7 +6,7 @@
 
     <!-- Language sent to the analyzeCough backend so AI text matches the UI.
          Must be "" here (English: the field is not sent) and exactly
-         "es" / "pt" / "vi" / "ru" in the matching values-xx folder. -->
+         "es" / "pt" / "vi" / "ru" / "hi" in the matching values-xx folder. -->
     <string name="ai_language_code"></string>
 
     <!-- SimpleDateFormat patterns. Each language supplies its own order. -->

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_language_code">hi</string>
+
+    <string name="date_pattern_day">d MMM yyyy</string>
+    <string name="date_pattern_day_time">d MMM yyyy, h:mm a</string>
+
+    <string name="loading">लोड हो रहा है...</string>
+
+    <string name="onboarding_tagline">AI की मदद से सेहत की जानकारी</string>
+    <string name="onboarding_swipe">आगे बढ़ने के लिए स्वाइप करें</string>
+    <string name="onboarding_features_heading">फ़ीचर देखें</string>
+    <string name="feature_recording_title">बेहतर ऑडियो रिकॉर्डिंग</string>
+    <string name="feature_recording_desc">अच्छी क्वालिटी में खांसी के सैंपल रिकॉर्ड करें</string>
+    <string name="feature_ai_title">AI विश्लेषण</string>
+    <string name="feature_ai_desc">आधुनिक मशीन लर्निंग पर आधारित</string>
+    <string name="feature_tracking_title">पैटर्न ट्रैकिंग</string>
+    <string name="feature_tracking_desc">समय के साथ अपनी सेहत के रुझान देखें</string>
+    <string name="feature_insights_title">विस्तृत जानकारी</string>
+    <string name="feature_insights_desc">सेहत से जुड़ी शैक्षिक जानकारी और पैटर्न</string>
+    <string name="onboarding_how_heading">यह कैसे काम करता है</string>
+    <string name="step_label">चरण %1$s</string>
+    <string name="step_record_title">रिकॉर्ड करें</string>
+    <string name="step_record_desc">टैप करें और सामान्य रूप से खांसें</string>
+    <string name="step_analyze_title">विश्लेषण</string>
+    <string name="step_analyze_desc">AI आपके ऑडियो को प्रोसेस करता है</string>
+    <string name="step_results_title">नतीजे</string>
+    <string name="step_results_desc">विस्तृत जानकारी देखें</string>
+    <string name="privacy_heading">आपकी निजता सबसे पहले</string>
+    <string name="privacy_secure_cloud">सुरक्षित क्लाउड प्रोसेसिंग</string>
+    <string name="privacy_anonymous">डिफ़ॉल्ट रूप से गुमनाम</string>
+    <string name="privacy_no_training">AI आपके डेटा से ट्रेनिंग नहीं लेता</string>
+    <string name="privacy_delete_anytime">अपना डेटा कभी भी मिटाएं</string>
+    <string name="ready_heading">शुरू करने के लिए तैयार!</string>
+    <string name="ready_subtitle">सेहत के बारे में बेहतर जागरूकता का आपका सफ़र अब शुरू होता है</string>
+    <string name="start_button">Cough Checker शुरू करें</string>
+
+    <string name="analyzing">विश्लेषण हो रहा है...</string>
+    <string name="recording_time">रिकॉर्डिंग... %1$s सेकंड</string>
+    <string name="tap_to_analyze">विश्लेषण के लिए टैप करें</string>
+    <string name="history_info_button">इतिहास और जानकारी</string>
+    <string name="mic_permission_title">माइक्रोफ़ोन की अनुमति ज़रूरी है</string>
+    <string name="mic_permission_message">आपकी खांसी को रिकॉर्ड करने और उसका विश्लेषण करने के लिए इस ऐप को आपके माइक्रोफ़ोन के इस्तेमाल की अनुमति चाहिए। जारी रखने के लिए कृपया अनुमति दें।</string>
+    <string name="grant_permission">अनुमति दें</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="dismiss">हटाएं</string>
+
+    <string name="error_mic_permission">आपकी खांसी का विश्लेषण करने के लिए माइक्रोफ़ोन की अनुमति ज़रूरी है</string>
+    <string name="error_start_recording">रिकॉर्डिंग शुरू नहीं हो सकी: %1$s</string>
+    <string name="error_stop_recording">रिकॉर्डिंग रोकी नहीं जा सकी: %1$s</string>
+    <string name="error_parse_analysis">विश्लेषण का नतीजा पढ़ा नहीं जा सका: %1$s</string>
+    <string name="error_analysis_failed">विश्लेषण नहीं हो सका: %1$s</string>
+    <string name="error_analyze">विश्लेषण करने में गड़बड़ी हुई: %1$s</string>
+    <string name="error_missing_results">जवाब का फ़ॉर्मैट सही नहीं है: नतीजे नहीं मिले</string>
+    <string name="error_missing_insights">जवाब का फ़ॉर्मैट सही नहीं है: विश्लेषण की जानकारी नहीं मिली</string>
+
+    <string name="no_cough_detected">कोई खांसी नहीं मिली</string>
+    <string name="analysis_complete">विश्लेषण पूरा हुआ</string>
+    <string name="label_type">प्रकार</string>
+    <string name="label_severity">गंभीरता</string>
+    <string name="label_medical_attention">डॉक्टर से परामर्श</string>
+    <string name="confidence_percent">विश्वसनीयता %1$d%%</string>
+    <string name="no_cough_message">इस रिकॉर्डिंग में कोई खांसी नहीं मिली</string>
+    <string name="no_cough_hint">विश्लेषण के लिए कृपया खांसी की साफ़ आवाज़ रिकॉर्ड करें</string>
+    <string name="section_characteristics">विशेषताएं</string>
+    <string name="section_potential_causes">संभावित कारण</string>
+    <string name="section_management">आम तौर पर चर्चित देखभाल के तरीके</string>
+    <string name="management_disclaimer">ये सामान्य तरीके हैं जिनकी चर्चा मेडिकल साहित्य में होती है। अपने लिए सही सलाह के लिए हमेशा किसी स्वास्थ्य विशेषज्ञ से परामर्श करें।</string>
+    <string name="section_sound_analysis">आवाज़ का विश्लेषण</string>
+    <string name="label_pattern">पैटर्न</string>
+    <string name="label_frequency">आवृत्ति</string>
+    <string name="label_duration">अवधि</string>
+    <string name="section_additional_notes">अतिरिक्त नोट</string>
+    <string name="result_disclaimer">यह विश्लेषण केवल जानकारी के लिए है और इसे पेशेवर चिकित्सा सलाह की जगह नहीं लेनी चाहिए। सही निदान और इलाज के लिए कृपया किसी स्वास्थ्य विशेषज्ञ से परामर्श करें।</string>
+    <string name="section_medical_references">मेडिकल संदर्भ</string>
+    <string name="ref_medlineplus">MedlinePlus - NIH की स्वास्थ्य जानकारी</string>
+    <string name="ref_cdc">CDC - रोग नियंत्रण केंद्र</string>
+    <string name="ref_ncbi">NCBI - राष्ट्रीय जैव प्रौद्योगिकी केंद्र</string>
+    <string name="ref_nhs">NHS - यूके की राष्ट्रीय स्वास्थ्य सेवा</string>
+    <string name="ref_who">WHO - विश्व स्वास्थ्य संगठन</string>
+    <string name="references_note">AI विश्लेषण मेडिकल साहित्य के पैटर्न पर आधारित है। स्रोत केवल शैक्षिक संदर्भ के लिए दिए गए हैं।</string>
+    <string name="report_button">हानिकारक सामग्री की रिपोर्ट करें</string>
+    <string name="report_title">हानिकारक सामग्री की रिपोर्ट करें</string>
+    <string name="report_prompt">कृपया बताएं कि आपके अनुसार यह सामग्री हानिकारक या अनुचित क्यों हो सकती है।</string>
+    <string name="report_placeholder">समस्या बताएं...</string>
+    <string name="report_submit">रिपोर्ट भेजें</string>
+    <string name="close">बंद करें</string>
+
+    <string name="cough_type_dry">सूखी</string>
+    <string name="cough_type_wet">गीली</string>
+    <string name="cough_type_productive">बलगम वाली</string>
+    <string name="cough_type_barking">भौंकने जैसी</string>
+    <string name="cough_type_whooping">सांस लेते समय सीटी जैसी</string>
+    <string name="cough_type_unknown">अज्ञात</string>
+    <string name="cough_type_none">कोई नहीं</string>
+    <string name="severity_mild">हल्की</string>
+    <string name="severity_moderate">मध्यम</string>
+    <string name="severity_severe">गंभीर</string>
+    <string name="severity_unknown">अज्ञात</string>
+    <string name="severity_none">कोई नहीं</string>
+    <string name="likelihood_low">कम</string>
+    <string name="likelihood_medium">मध्यम</string>
+    <string name="likelihood_high">ज़्यादा</string>
+    <string name="urgency_routine">सामान्य</string>
+    <string name="urgency_soon">जल्द</string>
+    <string name="urgency_urgent">तुरंत</string>
+    <string name="urgency_none">कोई नहीं</string>
+    <string name="likelihood_in_parentheses">(%1$s)</string>
+
+    <string name="history_title">इतिहास</string>
+    <string name="info_title">जानकारी</string>
+    <string name="tab_history">इतिहास</string>
+    <string name="tab_info">जानकारी</string>
+    <string name="delete_account">खाता मिटाएं</string>
+    <string name="delete_account_message">इससे आपका खाता और विश्लेषण का पूरा इतिहास हमेशा के लिए मिट जाएगा। इसे वापस नहीं किया जा सकता।</string>
+    <string name="delete">मिटाएं</string>
+    <string name="no_history_title">विश्लेषण का कोई इतिहास नहीं</string>
+    <string name="no_history_message">आपकी खांसी के विश्लेषण यहां दिखेंगे</string>
+    <plurals name="analyses_recorded">
+        <item quantity="one">%d विश्लेषण दर्ज</item>
+        <item quantity="other">%d विश्लेषण दर्ज</item>
+    </plurals>
+    <string name="percent_value">%1$d%%</string>
+    <string name="confidence_caption">विश्वसनीयता</string>
+    <string name="view_details">विवरण देखें</string>
+    <string name="important_notes">ज़रूरी बातें</string>
+    <string name="note_human_only">केवल इंसानों की खांसी के लिए</string>
+    <string name="note_educational">शैक्षिक उद्देश्य के लिए - यह चिकित्सा सलाह नहीं है</string>
+    <string name="note_quiet">सबसे अच्छे नतीजों के लिए शांत जगह पर रिकॉर्ड करें</string>
+    <string name="note_noise">आसपास का शोर सटीकता पर असर डालता है</string>
+    <string name="account">खाता</string>
+    <string name="support">सहायता</string>
+    <string name="rate_app">Cough Checker को रेटिंग दें</string>
+    <string name="legal">कानूनी</string>
+    <string name="privacy_policy">निजता नीति</string>
+    <string name="version_label">वर्शन %1$s</string>
+</resources>
