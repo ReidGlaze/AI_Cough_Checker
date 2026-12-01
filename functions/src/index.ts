@@ -40,6 +40,7 @@ const LANGUAGES = {
   pt: 'Brazilian Portuguese',
   vi: 'Vietnamese',
   ru: 'Russian',
+  hi: 'Hindi (Devanagari script, with Western digits 0-9)',
 } as const;
 type Language = keyof typeof LANGUAGES;
 
@@ -185,6 +186,31 @@ const STRINGS: Record<'en' | Language, ServerStrings> = {
     unablePattern: 'Не удалось чётко проанализировать характер кашля', singleRecording: 'Одна запись',
     incomplete: 'Анализ не завершён', tryAgain: 'Попробуйте записать ещё раз, чтобы получить более точный результат',
   },
+  hi: {
+    tooShort: 'रिकॉर्डिंग बहुत छोटी है', recordLonger: 'कृपया खांसी की आवाज़ थोड़ी देर और रिकॉर्ड करें',
+    tooBrief: 'रिकॉर्डिंग इतनी छोटी है कि इसका विश्लेषण नहीं हो सकता', minimumLength: 'विश्लेषण के लिए कम से कम 0.5 सेकंड चाहिए',
+    noCough: 'खांसी नहीं मिली', recordClear: 'विश्लेषण के लिए कृपया खांसी की साफ़ आवाज़ रिकॉर्ड करें',
+    noPattern: 'खांसी जैसी कोई आवाज़ नहीं मिली', noCoughInRecording: 'इस रिकॉर्डिंग में खांसी नहीं मिली',
+    seconds: (n) => `${n} सेकंड`, durationLabel: (n) => `अवधि: ${n} सेकंड`,
+    causes: {
+      postViral: ['वायरल संक्रमण के बाद की खांसी', 'सांस के संक्रमण के बाद अक्सर होती है'],
+      allergies: ['एलर्जी', 'आसपास के माहौल में एलर्जी पैदा करने वाली चीज़ें हो सकती हैं'],
+      gerd: ['एसिड रिफ्लक्स (GERD)', 'एसिड रिफ्लक्स से लंबे समय तक सूखी खांसी हो सकती है'],
+      cold: ['सामान्य सर्दी-ज़ुकाम', 'अचानक शुरू हुई खांसी का सबसे आम कारण'],
+      bronchitis: ['ब्रोंकाइटिस', 'सांस की नलियों में सूजन'],
+      sinusitis: ['साइनसाइटिस', 'नाक का बलगम गले में गिरने से होने वाली खांसी'],
+      various: ['कई तरह के कारण', 'रिकॉर्डिंग से कोई खास कारण तय नहीं हो सका'],
+      environment: ['आसपास के माहौल से जुड़े कारण', 'हवा की गुणवत्ता और एलर्जी पैदा करने वाली चीज़ों पर ध्यान दें'],
+    },
+    unableCharacteristics: 'खास लक्षण तय नहीं हो सके',
+    management: [
+      'रिकॉर्डिंग की गुणवत्ता से विश्लेषण की सटीकता पर असर पड़ सकता है',
+      'साफ़ रिकॉर्डिंग के लिए आम तौर पर शांत जगह बेहतर रहती है',
+      'लक्षण बने रहें तो आम तौर पर डॉक्टर से मिलने की सलाह दी जाती है',
+    ],
+    unablePattern: 'खांसी के पैटर्न का साफ़ विश्लेषण नहीं हो सका', singleRecording: 'एक रिकॉर्डिंग',
+    incomplete: 'विश्लेषण पूरा नहीं हुआ', tryAgain: 'ज़्यादा सटीक नतीजे के लिए कृपया दोबारा रिकॉर्ड करें',
+  },
 };
 
 // Added to the prompt only for a non-English request. Enum values stay English because the apps
@@ -202,7 +228,7 @@ interface CoughAnalysisRequest {
   audioData: string; // Base64 encoded audio
   audioFormat: string; // e.g., 'm4a', 'wav'
   duration: number; // Duration in seconds
-  language?: string; // Optional: "es", "pt", "vi" or "ru". Absent or anything else means English.
+  language?: string; // Optional: "es", "pt", "vi", "ru" or "hi". Absent or anything else means English.
   metadata?: {
     symptoms?: string[];
     recentIllness?: boolean;
