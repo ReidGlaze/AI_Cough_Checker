@@ -74,6 +74,26 @@ enum DebugL10nScreen {
                     InfoTabView()
                 case "report":
                     ReportContentSheet(isPresented: .constant(true), reportText: .constant(""), showConfirmation: .constant(false), analysisId: "debug-sample", analysisData: [:])
+                case "resultSheet":
+                    // As presented after an analysis on the main screen.
+                    background.sheet(isPresented: .constant(true)) {
+                        CoughAnalysisResultView(result: sampleResult, isPresented: .constant(true))
+                    }
+                case "historyResultSheet":
+                    // As presented when a history row is tapped.
+                    background.sheet(isPresented: .constant(true)) {
+                        NavigationView {
+                            CoughAnalysisResultView(result: sampleResult, isPresented: .constant(true))
+                        }
+                    }
+                case "reportSheet":
+                    background.sheet(isPresented: .constant(true)) {
+                        ReportContentSheet(isPresented: .constant(true), reportText: .constant(""), showConfirmation: .constant(false), analysisId: "debug-sample", analysisData: [:])
+                    }
+                case "infoSheet":
+                    background.sheet(isPresented: .constant(true)) {
+                        HistoryInfoView(isPresented: .constant(true))
+                    }
                 case "recording":
                     background
                     Text(AppLanguage.recordingLabel(seconds: 3.5))
