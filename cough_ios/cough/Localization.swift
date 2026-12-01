@@ -14,7 +14,7 @@ enum AppLanguage {
             .first
             .map(String.init) ?? localization
         switch language {
-        case "es", "pt", "vi", "ru":
+        case "es", "pt", "vi", "ru", "hi":
             return language
         default:
             return nil

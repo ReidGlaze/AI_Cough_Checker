@@ -83,6 +83,24 @@
               }
             }
           }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld विश्लेषण रिकॉर्ड हुआ"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld विश्लेषण रिकॉर्ड हुए"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -113,6 +131,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Уверенность: %lld%%"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विश्वसनीयता %lld%%"
           }
         }
       }
@@ -145,6 +169,12 @@
             "state": "translated",
             "value": "Анализ с помощью ИИ"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI विश्लेषण"
+          }
         }
       }
     },
@@ -172,6 +202,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ИИ не обучается на ваших данных"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI आपके डेटा से ट्रेनिंग नहीं लेता"
           }
         }
       }
@@ -201,6 +237,12 @@
             "state": "translated",
             "value": "Анализ ИИ основан на закономерностях из медицинской литературы. Источники приведены только для справки в образовательных целях."
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI विश्लेषण मेडिकल साहित्य के पैटर्न पर आधारित है। स्रोत केवल शैक्षिक संदर्भ के लिए दिए गए हैं।"
+          }
         }
       }
     },
@@ -228,6 +270,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ИИ обрабатывает вашу запись"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI आपके ऑडियो को प्रोसेस करता है"
           }
         }
       }
@@ -257,6 +305,12 @@
             "state": "translated",
             "value": "Информация о здоровье с помощью ИИ"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI की मदद से सेहत की जानकारी"
+          }
         }
       }
     },
@@ -284,6 +338,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Аккаунт"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाता"
           }
         }
       }
@@ -313,6 +373,12 @@
             "state": "translated",
             "value": "Дополнительные заметки"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अतिरिक्त नोट"
+          }
         }
       }
     },
@@ -340,6 +406,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Качественная запись звука"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बेहतर ऑडियो रिकॉर्डिंग"
           }
         }
       }
@@ -369,6 +441,12 @@
             "state": "translated",
             "value": "Анализ завершён"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विश्लेषण पूरा हुआ"
+          }
         }
       }
     },
@@ -396,6 +474,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "История анализов"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विश्लेषण का इतिहास"
           }
         }
       }
@@ -425,6 +509,12 @@
             "state": "translated",
             "value": "Не удалось выполнить анализ: %@"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विश्लेषण नहीं हो सका: %@"
+          }
         }
       }
     },
@@ -452,6 +542,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Анализ"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विश्लेषण"
           }
         }
       }
@@ -481,6 +577,12 @@
             "state": "translated",
             "value": "Анализ..."
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विश्लेषण हो रहा है..."
+          }
         }
       }
     },
@@ -508,6 +610,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Анонимно по умолчанию"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिफ़ॉल्ट रूप से गुमनाम"
           }
         }
       }
@@ -537,6 +645,12 @@
             "state": "translated",
             "value": "Вы действительно хотите выйти?"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्या आप वाकई साइन आउट करना चाहते हैं?"
+          }
         }
       }
     },
@@ -564,6 +678,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Фоновый шум влияет на точность"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आसपास के शोर से सटीकता पर असर पड़ता है"
           }
         }
       }
@@ -593,6 +713,12 @@
             "state": "translated",
             "value": "CDC — Центры по контролю заболеваний США"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CDC - रोग नियंत्रण केंद्र (अमेरिका)"
+          }
         }
       }
     },
@@ -620,6 +746,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отмена"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रद्द करें"
           }
         }
       }
@@ -649,6 +781,12 @@
             "state": "translated",
             "value": "Записывайте образцы кашля в высоком качестве"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खांसी के अच्छी क्वालिटी के नमूने रिकॉर्ड करें"
+          }
         }
       }
     },
@@ -677,6 +815,12 @@
             "state": "translated",
             "value": "Характеристики"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विशेषताएं"
+          }
         }
       }
     },
@@ -704,6 +848,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Часто упоминаемые подходы при кашле"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आम तौर पर चर्चित देखभाल के तरीके"
           }
         }
       }
@@ -736,6 +886,12 @@
             "state": "translated",
             "value": "Удалить"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मिटाएं"
+          }
         }
       }
     },
@@ -763,6 +919,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Удалить аккаунт"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाता मिटाएं"
           }
         }
       }
@@ -792,6 +954,12 @@
             "state": "translated",
             "value": "Удаление в любой момент"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना डेटा कभी भी मिटाएं"
+          }
         }
       }
     },
@@ -819,6 +987,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подробная информация"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विस्तृत जानकारी"
           }
         }
       }
@@ -848,6 +1022,12 @@
             "state": "translated",
             "value": "Возможности"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुविधाएं"
+          }
         }
       }
     },
@@ -875,6 +1055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Длительность"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अवधि"
           }
         }
       }
@@ -904,6 +1090,12 @@
             "state": "translated",
             "value": "Образовательная информация о здоровье и тенденциях"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सेहत से जुड़ी शैक्षिक जानकारी और पैटर्न"
+          }
         }
       }
     },
@@ -931,6 +1123,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "В образовательных целях — это не медицинская консультация"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शैक्षिक उद्देश्य के लिए - यह चिकित्सा सलाह नहीं है"
           }
         }
       }
@@ -960,6 +1158,12 @@
             "state": "translated",
             "value": "Не удалось удалить: %@"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मिटाया नहीं जा सका: %@"
+          }
         }
       }
     },
@@ -987,6 +1191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не удалось настроить запись звука"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऑडियो रिकॉर्डिंग सेट अप नहीं हो सकी"
           }
         }
       }
@@ -1016,6 +1226,12 @@
             "state": "translated",
             "value": "Не удалось начать запись"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकॉर्डिंग शुरू नहीं हो सकी"
+          }
         }
       }
     },
@@ -1043,6 +1259,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Только для кашля человека"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "केवल इंसानों की खांसी के लिए"
           }
         }
       }
@@ -1072,6 +1294,12 @@
             "state": "translated",
             "value": "Частота"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आवृत्ति"
+          }
         }
       }
     },
@@ -1099,6 +1327,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Начать"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुरू करें"
           }
         }
       }
@@ -1128,6 +1362,12 @@
             "state": "translated",
             "value": "История"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इतिहास"
+          }
         }
       }
     },
@@ -1155,6 +1395,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "История и информация"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इतिहास और जानकारी"
           }
         }
       }
@@ -1184,6 +1430,12 @@
             "state": "translated",
             "value": "Как это работает"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह कैसे काम करता है"
+          }
         }
       }
     },
@@ -1211,6 +1463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Важные замечания"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज़रूरी बातें"
           }
         }
       }
@@ -1240,6 +1498,12 @@
             "state": "translated",
             "value": "Инфо"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जानकारी"
+          }
         }
       }
     },
@@ -1267,6 +1531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Информация"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जानकारी"
           }
         }
       }
@@ -1296,6 +1566,12 @@
             "state": "translated",
             "value": "Недопустимый формат данных"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डेटा का फ़ॉर्मैट सही नहीं है"
+          }
         }
       }
     },
@@ -1323,6 +1599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Недопустимый формат ответа"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जवाब का फ़ॉर्मैट सही नहीं है"
           }
         }
       }
@@ -1352,6 +1634,12 @@
             "state": "translated",
             "value": "Правовая информация"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कानूनी"
+          }
         }
       }
     },
@@ -1379,6 +1667,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Вероятность: %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संभावना: %@"
           }
         }
       }
@@ -1408,6 +1702,12 @@
             "state": "translated",
             "value": "Загрузка истории..."
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इतिहास लोड हो रहा है..."
+          }
         }
       }
     },
@@ -1435,6 +1735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обращение к врачу"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डॉक्टर से परामर्श"
           }
         }
       }
@@ -1464,6 +1770,12 @@
             "state": "translated",
             "value": "Медицинские источники"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेडिकल संदर्भ"
+          }
         }
       }
     },
@@ -1491,6 +1803,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "MedlinePlus — информация о здоровье от NIH"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MedlinePlus - NIH की स्वास्थ्य जानकारी"
           }
         }
       }
@@ -1520,6 +1838,12 @@
             "state": "translated",
             "value": "Для анализа кашля необходим доступ к микрофону"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी खांसी के विश्लेषण के लिए माइक्रोफ़ोन की अनुमति ज़रूरी है"
+          }
         }
       }
     },
@@ -1547,6 +1871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Следите за изменениями самочувствия со временем"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "समय के साथ अपनी सेहत के रुझान देखें"
           }
         }
       }
@@ -1576,6 +1906,12 @@
             "state": "translated",
             "value": "NCBI — Национальный центр биотехнологий"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NCBI - राष्ट्रीय जैव प्रौद्योगिकी केंद्र"
+          }
         }
       }
     },
@@ -1603,6 +1939,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "NHS — Национальная служба здравоохранения Великобритании"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NHS - ब्रिटेन की राष्ट्रीय स्वास्थ्य सेवा"
           }
         }
       }
@@ -1632,6 +1974,12 @@
             "state": "translated",
             "value": "История анализов пуста"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विश्लेषण का कोई इतिहास नहीं"
+          }
         }
       }
     },
@@ -1659,6 +2007,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Кашель не обнаружен"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खांसी नहीं मिली"
           }
         }
       }
@@ -1688,6 +2042,12 @@
             "state": "translated",
             "value": "В этой записи кашель не обнаружен"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस रिकॉर्डिंग में कोई खांसी नहीं मिली"
+          }
         }
       }
     },
@@ -1715,6 +2075,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ОК"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ठीक है"
           }
         }
       }
@@ -1744,6 +2110,12 @@
             "state": "translated",
             "value": "Характер звука"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पैटर्न"
+          }
         }
       }
     },
@@ -1771,6 +2143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отслеживание динамики"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पैटर्न पर नज़र"
           }
         }
       }
@@ -1800,6 +2178,12 @@
             "state": "translated",
             "value": "Опишите, почему вы считаете, что этот контент может быть вредным или неуместным."
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कृपया बताएं कि आपके अनुसार यह सामग्री हानिकारक या अनुचित क्यों हो सकती है।"
+          }
         }
       }
     },
@@ -1827,6 +2211,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пожалуйста, запишите чёткий звук кашля для анализа"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कृपया विश्लेषण के लिए खांसी की साफ़ आवाज़ रिकॉर्ड करें"
           }
         }
       }
@@ -1856,6 +2246,12 @@
             "state": "translated",
             "value": "Возможные причины"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संभावित कारण"
+          }
         }
       }
     },
@@ -1883,6 +2279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "На основе современного машинного обучения"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आधुनिक मशीन लर्निंग पर आधारित"
           }
         }
       }
@@ -1912,6 +2314,12 @@
             "state": "translated",
             "value": "Политика конфиденциальности"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निजता नीति"
+          }
         }
       }
     },
@@ -1939,6 +2347,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Оценить Cough Checker"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cough Checker को रेटिंग दें"
           }
         }
       }
@@ -1968,6 +2382,12 @@
             "state": "translated",
             "value": "Всё готово!"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सब तैयार है!"
+          }
         }
       }
     },
@@ -1995,6 +2415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запись"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकॉर्ड करें"
           }
         }
       }
@@ -2024,6 +2450,12 @@
             "state": "translated",
             "value": "Для лучшего результата записывайте в тихом месте"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सबसे अच्छे नतीजों के लिए शांत जगह पर रिकॉर्ड करें"
+          }
         }
       }
     },
@@ -2051,6 +2483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не удалось выполнить запись"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकॉर्डिंग नहीं हो सकी"
           }
         }
       }
@@ -2080,6 +2518,12 @@
             "state": "translated",
             "value": "Запись... %.1f с"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकॉर्डिंग... %.1f सेकंड"
+          }
         }
       }
     },
@@ -2107,6 +2551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сообщить о вредном контенте"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हानिकारक सामग्री की रिपोर्ट करें"
           }
         }
       }
@@ -2136,6 +2586,12 @@
             "state": "translated",
             "value": "Сообщение отправлено"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिपोर्ट भेज दी गई"
+          }
         }
       }
     },
@@ -2163,6 +2619,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сообщить о вредном контенте"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हानिकारक सामग्री की रिपोर्ट करें"
           }
         }
       }
@@ -2192,6 +2654,12 @@
             "state": "translated",
             "value": "Результаты"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नतीजे"
+          }
         }
       }
     },
@@ -2220,6 +2688,12 @@
             "state": "translated",
             "value": "Безопасная обработка в облаке"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरक्षित क्लाउड प्रोसेसिंग"
+          }
         }
       }
     },
@@ -2247,6 +2721,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выраженность"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गंभीरता"
           }
         }
       },
@@ -2277,6 +2757,12 @@
             "state": "translated",
             "value": "Выйти"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साइन आउट करें"
+          }
         }
       }
     },
@@ -2304,6 +2790,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Анализ звука"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आवाज़ का विश्लेषण"
           }
         }
       }
@@ -2333,6 +2825,12 @@
             "state": "translated",
             "value": "Начать работу с Cough Checker"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cough Checker इस्तेमाल करना शुरू करें"
+          }
         }
       }
     },
@@ -2360,6 +2858,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Шаг %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चरण %@"
           }
         }
       }
@@ -2389,6 +2893,12 @@
             "state": "translated",
             "value": "Отправить сообщение"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिपोर्ट भेजें"
+          }
         }
       }
     },
@@ -2416,6 +2926,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Поддержка"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सहायता"
           }
         }
       }
@@ -2445,6 +2961,12 @@
             "state": "translated",
             "value": "Смахните, чтобы продолжить"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आगे बढ़ने के लिए स्वाइप करें"
+          }
         }
       }
     },
@@ -2472,6 +2994,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Нажмите и покашляйте естественно"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टैप करें और सामान्य रूप से खांसें"
           }
         }
       }
@@ -2501,6 +3029,12 @@
             "state": "translated",
             "value": "Нажмите для анализа"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विश्लेषण के लिए टैप करें"
+          }
         }
       }
     },
@@ -2528,6 +3062,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Спасибо за ваше сообщение. Мы рассмотрим его в ближайшее время."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी रिपोर्ट के लिए धन्यवाद। हम जल्द ही इसकी समीक्षा करेंगे।"
           }
         }
       }
@@ -2557,6 +3097,12 @@
             "state": "translated",
             "value": "Это общие подходы, описанные в медицинской литературе. Всегда обращайтесь к медицинскому специалисту за индивидуальной консультацией."
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ये सामान्य तरीके हैं जिनकी चर्चा मेडिकल साहित्य में होती है। अपने लिए सही सलाह के लिए हमेशा किसी स्वास्थ्य विशेषज्ञ से परामर्श करें।"
+          }
         }
       }
     },
@@ -2584,6 +3130,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Этот анализ предназначен только для информационных целей и не должен заменять профессиональную медицинскую консультацию. Для правильной диагностики и лечения обратитесь к медицинскому специалисту."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह विश्लेषण केवल जानकारी के लिए है और इसे पेशेवर चिकित्सा सलाह की जगह नहीं लेनी चाहिए। सही निदान और इलाज के लिए कृपया किसी स्वास्थ्य विशेषज्ञ से परामर्श करें।"
           }
         }
       }
@@ -2613,6 +3165,12 @@
             "state": "translated",
             "value": "Ваш аккаунт и вся история анализов будут удалены навсегда. Это действие нельзя отменить."
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इससे आपका खाता और विश्लेषण का पूरा इतिहास हमेशा के लिए मिट जाएगा। इसे वापस नहीं किया जा सकता।"
+          }
         }
       }
     },
@@ -2640,6 +3198,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тип"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रकार"
           }
         }
       }
@@ -2669,6 +3233,12 @@
             "state": "translated",
             "value": "Пользователь не авторизован"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यूज़र की पुष्टि नहीं हुई है"
+          }
         }
       }
     },
@@ -2696,6 +3266,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Версия %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वर्शन %@"
           }
         }
       }
@@ -2725,6 +3301,12 @@
             "state": "translated",
             "value": "Просмотрите подробную информацию"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विस्तृत जानकारी देखें"
+          }
         }
       }
     },
@@ -2752,6 +3334,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ВОЗ — Всемирная организация здравоохранения"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WHO - विश्व स्वास्थ्य संगठन"
           }
         }
       }
@@ -2781,6 +3369,12 @@
             "state": "translated",
             "value": "Приватность прежде всего"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी निजता सबसे पहले"
+          }
         }
       }
     },
@@ -2808,6 +3402,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ваше сообщение"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी रिपोर्ट"
           }
         }
       }
@@ -2837,6 +3437,12 @@
             "state": "translated",
             "value": "Здесь появятся ваши анализы кашля"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी खांसी के विश्लेषण यहां दिखेंगे"
+          }
         }
       }
     },
@@ -2865,6 +3471,12 @@
             "state": "translated",
             "value": "Ваш путь к более осознанному отношению к здоровью начинается сейчас"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपनी सेहत को बेहतर समझने का आपका सफ़र अब शुरू होता है"
+          }
         }
       }
     },
@@ -2892,6 +3504,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "уверенность"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विश्वसनीयता"
           }
         }
       }
@@ -2928,6 +3546,12 @@
             "state": "translated",
             "value": "Лающий"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भौंकने जैसी"
+          }
         }
       }
     },
@@ -2962,6 +3586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сухой"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सूखी"
           }
         }
       }
@@ -2998,6 +3628,12 @@
             "state": "translated",
             "value": "Нет"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई नहीं"
+          }
         }
       }
     },
@@ -3032,6 +3668,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Продуктивный"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बलगम वाली"
           }
         }
       }
@@ -3068,6 +3710,12 @@
             "state": "translated",
             "value": "Не определён"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अज्ञात"
+          }
         }
       }
     },
@@ -3103,6 +3751,12 @@
             "state": "translated",
             "value": "Влажный"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गीली"
+          }
         }
       }
     },
@@ -3137,6 +3791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Со свистом"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सीटी जैसी"
           }
         }
       },
@@ -3174,6 +3834,12 @@
             "state": "translated",
             "value": "высокая"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज़्यादा"
+          }
         }
       }
     },
@@ -3208,6 +3874,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "низкая"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कम"
           }
         }
       }
@@ -3244,6 +3916,12 @@
             "state": "translated",
             "value": "средняя"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मध्यम"
+          }
         }
       }
     },
@@ -3278,6 +3956,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Лёгкий"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हल्की"
           }
         }
       }
@@ -3314,6 +3998,12 @@
             "state": "translated",
             "value": "Умеренный"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मध्यम"
+          }
         }
       }
     },
@@ -3348,6 +4038,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Нет"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई नहीं"
           }
         }
       }
@@ -3384,6 +4080,12 @@
             "state": "translated",
             "value": "Сильный"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गंभीर"
+          }
         }
       }
     },
@@ -3418,6 +4120,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не определён"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अज्ञात"
           }
         }
       }
@@ -3454,6 +4162,12 @@
             "state": "translated",
             "value": "Нет"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई नहीं"
+          }
         }
       }
     },
@@ -3488,6 +4202,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Планово"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सामान्य"
           }
         }
       },
@@ -3525,6 +4245,12 @@
             "state": "translated",
             "value": "Скоро"
           }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जल्द"
+          }
         }
       },
       "comment": "Shown under 'Medical Attention': how soon to consider seeing a professional. Not a diagnosis."
@@ -3560,6 +4286,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Срочно"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुरंत"
           }
         }
       },

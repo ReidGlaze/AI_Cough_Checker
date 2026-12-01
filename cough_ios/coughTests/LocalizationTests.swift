@@ -50,12 +50,14 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(AppLanguage.aiLanguageCode(forLocalization: "pt_BR"), "pt")
         XCTAssertEqual(AppLanguage.aiLanguageCode(forLocalization: "vi"), "vi")
         XCTAssertEqual(AppLanguage.aiLanguageCode(forLocalization: "ru"), "ru")
+        XCTAssertEqual(AppLanguage.aiLanguageCode(forLocalization: "hi"), "hi")
+        XCTAssertEqual(AppLanguage.aiLanguageCode(forLocalization: "hi-IN"), "hi")
     }
 
-    /// Every key in the catalog is translated into all four languages.
+    /// Every key in the catalog is translated into every added language.
     func testCatalogIsFullyTranslated() throws {
         let english = Bundle.main
-        for language in ["es", "pt-BR", "vi", "ru"] {
+        for language in ["es", "pt-BR", "vi", "ru", "hi"] {
             let path = try XCTUnwrap(english.path(forResource: language, ofType: "lproj"), "missing \(language).lproj")
             let bundle = try XCTUnwrap(Bundle(path: path))
             for key in ["Analysis Complete", "Medical Attention", "coughType.whooping", "urgency.soon", "Privacy Policy"] {
