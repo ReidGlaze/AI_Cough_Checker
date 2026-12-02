@@ -1,4 +1,5 @@
 import Head from 'next/head'
+import { Analytics } from '@vercel/analytics/react'
 import { Montserrat, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import '../styles/globals.css'
 
@@ -53,6 +54,7 @@ export default function App({ Component, pageProps }) {
       <div className={`${display.variable} ${body.variable} ${mono.variable} font-sans`}>
         <Component {...pageProps} />
       </div>
+      <Analytics />
     </>
   )
 }
